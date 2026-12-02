@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài học — Fusion 360 cho người mới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/lesson.css" />
+</head>
+<body data-lesson="03">
+
+  <header class="site-header">
+    <div class="container" style="max-width:1320px">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">F3</span>
+        Fusion 360 <small>cho người mới</small>
+      </a>
+      <button class="nav-toggle" data-toggle="#sidebar" aria-expanded="false" aria-label="Mở danh sách bài">☰ Bài học</button>
+      <nav class="nav">
+        <a href="../index.html#gioi-thieu">Giới thiệu</a>
+        <a href="../index.html#dan-bai">Dàn bài</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+    <aside class="sidebar" id="sidebar" data-slot="sidebar"></aside>
+
+    <main class="lesson-main">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / <a href="../index.html#dan-bai">Dàn bài</a></div>
+
+      <header class="lesson-header">
+        <div class="lesson-part" data-slot="part"></div>
+        <h1 data-slot="title"></h1>
+        <div class="lesson-meta" data-slot="meta"></div>
+      </header>
+
+      <article class="prose">
+
+        <h2 id="muc-tieu">Mục tiêu bài học</h2>
+        <ul>
+          <li>Hiểu Fusion tổ chức dữ liệu ra sao: Team → Project → Folder → Design → Version.</li>
+          <li>Lưu file đúng chỗ, xem lại và mở các phiên bản cũ.</li>
+          <li>Đặt đơn vị <b>milimét</b> cho thiết kế hiện tại và cho mọi thiết kế mới.</li>
+          <li>Sửa lại một bước cũ trên Timeline.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-icon">🧰</span>
+          <p><strong>Công cụ mới trong bài:</strong> Data Panel, New Project/Folder, Save, Save As, Lịch sử phiên bản, Export, Change Active Units, Default Units, Edit Feature.<br />
+          <strong>Dùng lại từ Bài 02:</strong> Box, Browser, Timeline, Preferences, điều hướng.</p>
+        </div>
+
+        <!-- ============ CẤU TRÚC DỮ LIỆU ============ -->
+        <h2 id="cau-truc">File của bạn nằm ở đâu?</h2>
+        <p>
+          Các phần mềm quen thuộc như Word lưu file vào một thư mục trên ổ cứng. Fusion thì khác: <strong>thiết kế được lưu trên đám mây</strong>
+          và sắp xếp theo năm tầng:
+        </p>
+        <div class="tree-diagram">
+          <ul>
+            <li><span class="node"><i>TEAM</i> Team của bạn</span><em>nhóm làm việc (còn gọi là Hub), tạo ở Bài 01</em>
+              <ul>
+                <li><span class="node"><i>PROJECT</i> Học Fusion 360</span><em>một dự án lớn, có thể chia sẻ cho người khác</em>
+                  <ul>
+                    <li><span class="node"><i>FOLDER</i> Phan-1</span><em>thư mục con để gom file</em>
+                      <ul>
+                        <li><span class="node"><i>DESIGN</i> Bai03-Hop</span><em>một file thiết kế</em>
+                          <ul>
+                            <li><span class="node"><i>V2</i> Tăng chiều cao 35 mm</span><em>phiên bản mới nhất</em></li>
+                            <li><span class="node"><i>V1</i> Bản đầu tiên</span><em>vẫn được giữ lại, mở được bất cứ lúc nào</em></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <p>Lợi ích của cách lưu này:</p>
+        <ul>
+          <li><b>Không sợ mất file</b> khi máy hỏng. Đăng nhập trên máy khác là thấy đủ.</li>
+          <li><b>Mỗi lần lưu tạo một phiên bản mới.</b> Bạn không bao giờ ghi đè mất bản cũ.</li>
+          <li><b>Chia sẻ dễ dàng</b> theo từng Project.</li>
+        </ul>
+
+        <!-- ============ DATA PANEL ============ -->
+        <h2 id="data-panel">Data Panel</h2>
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⊞</span>
+            <span class="tool-card-name">Data Panel<small>Data Panel</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Duyệt mọi Project, Folder và file của bạn trên đám mây. Từ đây bạn mở file, tạo Project/Folder, đổi tên, di chuyển và xem lịch sử phiên bản.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Biểu tượng <b>⊞</b> (lưới 9 ô) ở <b>đầu bên trái Thanh ứng dụng</b>. Bấm một lần để mở bảng bên trái, bấm lần nữa (hoặc bấm ✕) để đóng.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">＋</span>
+            <span class="tool-card-name">Tạo Project / Folder<small>New Project · New Folder</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Tạo chỗ chứa mới để sắp xếp thiết kế. Nên có một Project cho mỗi chủ đề lớn, chia Folder bên trong theo từng phần.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><b>New Project</b>: nút xanh ở đầu Data Panel khi đang xem danh sách Project.<br /><b>New Folder</b>: nút cạnh <b>Upload</b> sau khi đã mở một Project.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+        <p>Muốn <b>đổi tên, di chuyển hay xóa</b> một file hoặc thư mục, hãy <b>click chuột phải</b> vào nó trong Data Panel để mở menu ngữ cảnh.</p>
+
+        <!-- BÀI TẬP 1 -->
+        <section class="exercise" id="bai-tap-1">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 1</span>
+            <span class="exercise-title">Khám phá Data Panel mô phỏng</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Quen với cách đi từ Team xuống tới từng phiên bản của một file.</span>
+              <b>Cách làm</b><span>Click các dòng trong Data Panel bên dưới để đi sâu vào trong; click <b>‹</b> để quay lại. Tìm file <b>Bai03-Hop-Mau</b> rồi trả lời câu hỏi bên dưới.</span>
+            </div>
+
+            <div class="mock">
+              <div class="dp">
+                <!-- Team -->
+                <div class="dp-view on" data-view="team">
+                  <div class="dp-head"><b>▾ Team của An</b><span>✕</span></div>
+                  <div class="dp-actions"><span class="primary">New Project</span></div>
+                  <div class="dp-crumb">PROJECTS</div>
+                  <ul class="dp-list">
+                    <li data-go="project"><span class="dp-thumb">📁</span>Học Fusion 360<span class="meta">2 thư mục ›</span></li>
+                    <li><span class="dp-thumb">📁</span>Đồ in 3D<span class="meta">5 file</span></li>
+                    <li><span class="dp-thumb">📁</span>Admin Project<span class="meta">trống</span></li>
+                  </ul>
+                </div>
+                <!-- Project -->
+                <div class="dp-view" data-view="project">
+                  <div class="dp-head"><span class="back" data-go="team">‹</span><b>Học Fusion 360</b><span>✕</span></div>
+                  <div class="dp-actions"><span class="primary">Upload</span><span>New Folder</span></div>
+                  <div class="dp-crumb">Team của An ▸ Học Fusion 360</div>
+                  <ul class="dp-list">
+                    <li data-go="folder"><span class="dp-thumb">📁</span>Phan-1<span class="meta">2 file ›</span></li>
+                    <li><span class="dp-thumb">📁</span>Phan-2<span class="meta">trống</span></li>
+                  </ul>
+                </div>
+                <!-- Folder -->
+                <div class="dp-view" data-view="folder">
+                  <div class="dp-head"><span class="back" data-go="project">‹</span><b>Phan-1</b><span>✕</span></div>
+                  <div class="dp-actions"><span class="primary">Upload</span><span>New Folder</span></div>
+                  <div class="dp-crumb">Team của An ▸ Học Fusion 360 ▸ Phan-1</div>
+                  <ul class="dp-list">
+                    <li data-go="file"><span class="dp-thumb">▣</span>Bai03-Hop-Mau<span class="meta"><span class="dp-ver">V3</span> ›</span></li>
+                    <li><span class="dp-thumb">▣</span>Ban-nhap<span class="meta"><span class="dp-ver">V1</span></span></li>
+                  </ul>
+                </div>
+                <!-- File -->
+                <div class="dp-view" data-view="file">
+                  <div class="dp-head"><span class="back" data-go="folder">‹</span><b>Bai03-Hop-Mau</b><span>✕</span></div>
+                  <div class="dp-actions"><span class="primary">Open</span><span>Versions</span></div>
+                  <div class="dp-crumb">VERSIONS</div>
+                  <ul class="dp-list">
+                    <li><span class="dp-ver">V3</span>Tăng chiều cao 35 mm<span class="meta">hôm nay</span></li>
+                    <li><span class="dp-ver">V2</span>Đổi đơn vị sang mm<span class="meta">hôm nay</span></li>
+                    <li><span class="dp-ver">V1</span>(không có mô tả)<span class="meta">hôm qua</span></li>
+                  </ul>
+                </div>
+              </div>
+              <p class="mock-caption">Data Panel thu gọn, có thể bấm vào được.</p>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">File <b>Bai03-Hop-Mau</b> đang ở phiên bản mấy, và phiên bản V2 có mô tả gì?</p>
+              <div class="quiz-options">
+                <button data-why="V1 là bản đầu tiên. Hãy click vào file để xem danh sách Versions.">V1 · “Bản đầu tiên”</button>
+                <button data-correct data-why="Bạn đã tìm đúng đường Team → Project → Folder → File → Versions.">V3 · “Đổi đơn vị sang mm”</button>
+                <button data-why="“Tăng chiều cao 35 mm” là mô tả của V3, không phải V2.">V3 · “Tăng chiều cao 35 mm”</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ LƯU & PHIÊN BẢN ============ -->
+        <h2 id="luu">Lưu file và phiên bản</h2>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">💾</span>
+            <span class="tool-card-name">Save<small>Save</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>
+              <p><b>Lần lưu đầu:</b> hộp thoại hỏi <b>tên file</b> và <b>nơi lưu</b> (Project/Folder).</p>
+              <p><b>Các lần sau:</b> mỗi lần lưu tạo ra <b>một phiên bản mới</b> (v2, v3…). Fusion cho bạn ghi một mô tả ngắn cho phiên bản đó. Nên ghi, để sau này tìm lại dễ.</p>
+            </dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Biểu tượng <b>💾</b> trên Thanh ứng dụng, hoặc <span class="path"><span>File ▾</span><span>Save</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><kbd>Ctrl</kbd>+<kbd>S</kbd> (macOS: <kbd>⌘</kbd>+<kbd>S</kbd>)</dd>
+          </dl>
+        </div>
+
+        <div class="mock">
+          <div class="mock-row">
+            <div class="fx-dialog">
+              <div class="fx-dialog-title">SAVE <span>✕</span></div>
+              <div class="fx-dialog-body">
+                <div class="fx-row"><label>Name</label><div class="fx-field is-focus">Bai03-Hop</div></div>
+                <div class="fx-row"><label>Location</label><div class="fx-field">Học Fusion 360 ▸ Phan-1 <span class="caret">▾</span></div></div>
+              </div>
+              <div class="fx-dialog-foot"><span class="fx-btn">Cancel</span><span class="fx-btn primary">Save</span></div>
+            </div>
+            <div class="fx-dialog">
+              <div class="fx-dialog-title">SAVE <span>✕</span></div>
+              <div class="fx-dialog-body">
+                <div class="fx-row"><label>Version description</label><div class="fx-field is-focus">Tăng chiều cao 35 mm</div></div>
+              </div>
+              <div class="fx-dialog-foot"><span class="fx-btn">Cancel</span><span class="fx-btn primary">OK</span></div>
+            </div>
+          </div>
+          <p class="mock-caption">Trái: lần lưu đầu tiên (bấm ▾ ở Location để chọn Project/Folder). Phải: những lần lưu sau, ghi mô tả cho phiên bản mới.</p>
+        </div>
+
+        <p>Sau khi lưu, tên trên tab tài liệu sẽ kèm số phiên bản, ví dụ <code>Bai03-Hop v2</code>. Dấu <b>*</b> cạnh tên tab nghĩa là có thay đổi <b>chưa lưu</b>.</p>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⎘</span>
+            <span class="tool-card-name">Save As<small>Save As</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Lưu thiết kế hiện tại thành <b>một file mới</b> với tên khác. File gốc giữ nguyên. Dùng khi muốn thử một hướng thiết kế khác mà không làm rối lịch sử phiên bản của file gốc.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>File ▾</span><span>Save As</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> (macOS: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>)</dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">🕘</span>
+            <span class="tool-card-name">Lịch sử phiên bản<small>Versions</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>
+              <p>Xem mọi phiên bản đã lưu của một file, kèm mô tả và thời gian lưu.</p>
+              <p><b>Open</b>: mở một phiên bản cũ trong tab mới để xem.<br /><b>Promote</b>: đưa một phiên bản cũ lên thành phiên bản mới nhất (dùng khi muốn “quay về” bản cũ).</p>
+            </dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>Data Panel ⊞</span><span>Project</span><span>Folder</span><span>click vào file</span><span>Versions</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⤓</span>
+            <span class="tool-card-name">Export<small>Export</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Lưu một bản sao của thiết kế <b>ra máy tính của bạn</b>. Định dạng <code>.f3d</code> (Fusion Archive) giữ đầy đủ lịch sử, dùng để sao lưu hoặc gửi cho người khác. Bài 16 sẽ dùng lệnh này để xuất file in 3D.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>File ▾</span><span>Export</span></span>. Chọn <b>Type</b>, đánh dấu <b>Save to my computer</b>, chọn thư mục rồi bấm <b>Export</b>.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Giới hạn của bản Personal:</strong> chỉ một số ít file (khoảng 10) được ở trạng thái “có thể sửa” cùng lúc. Các file còn lại vẫn mở xem được nhưng ở chế độ chỉ đọc. Nếu Fusion báo đã hết lượt, hãy chuyển một file cũ không còn dùng sang chỉ đọc (Fusion sẽ hướng dẫn ngay trong thông báo).</p>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p><strong>Mất mạng hay bị treo máy?</strong> Fusion vẫn chạy khi mất mạng một thời gian và sẽ đồng bộ lại khi có mạng. Ngoài ra Fusion tự lưu bản khôi phục định kỳ. Nếu chương trình bị tắt đột ngột, lần mở sau sẽ hỏi bạn có muốn khôi phục không.</p>
+        </div>
+
+        <!-- ============ ĐƠN VỊ ============ -->
+        <h2 id="don-vi">Đơn vị đo</h2>
+        <p>Fusion có <strong>hai chỗ</strong> cài đơn vị, rất dễ nhầm:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Đơn vị của thiết kế hiện tại</th><th>Đơn vị mặc định</th></tr></thead>
+            <tbody>
+              <tr><td>Ảnh hưởng tới</td><td><b>Chỉ file đang mở</b></td><td><b>Các thiết kế mới tạo sau này</b></td></tr>
+              <tr><td>Chỉnh ở đâu</td><td>Browser ▸ Document Settings ▸ Units</td><td>Preferences ▸ Default Units ▸ Design</td></tr>
+              <tr><td>Khi nào chỉnh</td><td>File cũ đang dùng sai đơn vị</td><td>Một lần duy nhất, ngay từ đầu</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Khóa học này dùng <strong>milimét (mm)</strong>. Đây là đơn vị chuẩn trong cơ khí và in 3D ở Việt Nam.</p>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">📏</span>
+            <span class="tool-card-name">Change Active Units<small>Document Settings ▸ Units</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Đổi đơn vị hiển thị của thiết kế đang mở. Mô hình <b>không đổi kích thước thật</b>: một khối 50 mm vẫn là 50 mm, nó chỉ được hiển thị thành 5 cm hay 1.969 in tùy đơn vị bạn chọn.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>Browser</span><span>▸ Document Settings</span><span>Units</span></span>. Rê chuột lên dòng <b>Units</b> để hiện biểu tượng <b>✎</b>, rồi bấm vào đó.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="mock">
+          <div class="mock-row">
+            <div class="fx" style="min-width:0;max-width:260px">
+              <div class="fx-browser" style="border:0">
+                <div class="fx-panel-title"><span>BROWSER</span><span>«</span></div>
+                <ul class="fx-tree">
+                  <li><span class="tw">▾</span>◻ Bai03-Hop v1</li>
+                  <li class="lvl1"><span class="tw">▾</span>⚙ Document Settings</li>
+                  <li class="lvl2 is-sel">📏 Units: cm <span class="pen">✎</span></li>
+                  <li class="lvl1"><span class="tw">▸</span>📷 Named Views</li>
+                  <li class="lvl1"><span class="tw">▸</span>✛ Origin</li>
+                  <li class="lvl1"><span class="tw">▸</span>📁 Bodies</li>
+                </ul>
+              </div>
+            </div>
+            <div class="fx-dialog">
+              <div class="fx-dialog-title">CHANGE ACTIVE UNITS <span>✕</span></div>
+              <div class="fx-dialog-body">
+                <div class="fx-row"><label>Unit Type</label><div class="fx-field is-focus">Millimeter <span class="caret">▾</span></div></div>
+                <div class="fx-row"><label></label><div style="font-size:11px;color:#8b95a1">Millimeter · Centimeter · Meter · Inch · Foot</div></div>
+              </div>
+              <div class="fx-dialog-foot"><span class="fx-btn">Cancel</span><span class="fx-btn primary">OK</span></div>
+            </div>
+          </div>
+          <p class="mock-caption">Rê chuột lên Units trong Browser, bấm ✎, chọn Millimeter, rồi bấm OK.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⚙</span>
+            <span class="tool-card-name">Đơn vị mặc định<small>Preferences ▸ Default Units</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Chọn đơn vị cho <b>mọi thiết kế mới</b> từ nay về sau. Các file đã có không bị ảnh hưởng.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>Ảnh đại diện</span><span>Preferences</span><span>Default Units</span><span>Design</span></span>, rồi chỉnh mục <b>Default units for Design</b>. (Preferences đã giới thiệu ở Bài 02.)</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <h3>Gõ đơn vị khác ngay trong ô nhập</h3>
+        <p>Ở mọi ô nhập kích thước, bạn có thể gõ kèm đơn vị khác, Fusion sẽ tự quy đổi. Bạn cũng có thể gõ phép tính:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Bạn gõ (thiết kế đang dùng mm)</th><th>Fusion hiểu là</th></tr></thead>
+            <tbody>
+              <tr><td><code>50</code></td><td>50 mm (không ghi đơn vị thì dùng đơn vị của thiết kế)</td></tr>
+              <tr><td><code>5 cm</code></td><td>50 mm</td></tr>
+              <tr><td><code>1 in</code></td><td>25.4 mm</td></tr>
+              <tr><td><code>100 / 4</code></td><td>25 mm</td></tr>
+              <tr><td><code>20 + 15</code></td><td>35 mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BÀI TẬP 2 -->
+        <section class="exercise" id="bai-tap-2">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 2</span>
+            <span class="exercise-title">Đơn vị: chọn đúng chỗ, gõ đúng số</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Phân biệt hai loại cài đặt đơn vị và làm quen với việc nhập giá trị có đơn vị.</span>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Bạn mở lại một file cũ và thấy kích thước hiện bằng <b>cm</b>. Bạn muốn file này hiện bằng mm. Nên chỉnh ở đâu?</p>
+              <div class="quiz-options">
+                <button data-why="Default Units chỉ áp dụng cho thiết kế MỚI; file đã có không đổi.">Preferences ▸ Default Units</button>
+                <button data-correct data-why="Document Settings ▸ Units quyết định đơn vị của chính file đang mở.">Browser ▸ Document Settings ▸ Units</button>
+                <button data-why="Display Settings chỉ thay đổi cách vẽ (Shaded, Wireframe…), không liên quan đơn vị.">Thanh điều hướng ▸ Display Settings</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Thiết kế đang dùng mm. Trong hộp thoại BOX, bạn gõ <code>2 cm</code> vào ô Height. Khối hộp sẽ cao bao nhiêu?</p>
+              <div class="quiz-options">
+                <button data-why="Fusion không bỏ qua đơn vị bạn gõ kèm.">2 mm</button>
+                <button data-correct data-why="Fusion tự quy đổi: 2 cm = 20 mm.">20 mm</button>
+                <button data-why="Fusion không báo lỗi; nó hiểu và quy đổi đơn vị.">Báo lỗi vì sai đơn vị</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Bạn đổi đơn vị của một khối 50 mm từ mm sang <b>cm</b>. Điều gì xảy ra với khối?</p>
+              <div class="quiz-options">
+                <button data-why="Đổi đơn vị không làm thay đổi kích thước thật.">Khối to lên 10 lần</button>
+                <button data-correct data-why="Kích thước thật giữ nguyên, chỉ cách hiển thị đổi: 50 mm thành 5 cm.">Khối giữ nguyên, kích thước hiển thị thành 5 cm</button>
+                <button data-why="Kích thước thật giữ nguyên; chỉ con số hiển thị thay đổi.">Khối hiện thành 50 cm</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ EDIT FEATURE ============ -->
+        <h2 id="sua-buoc-cu">Sửa lại một bước cũ trên Timeline</h2>
+        <p>Ở Bài 02, mỗi khi bạn tạo khối hộp, Timeline lại có thêm một biểu tượng. Biểu tượng đó lưu <b>toàn bộ thông số</b> của bước làm, nên bạn có thể mở ra sửa lại bất cứ lúc nào mà không phải làm lại từ đầu.</p>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">✎</span>
+            <span class="tool-card-name">Edit Feature<small>Edit Feature</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Mở lại hộp thoại của một bước đã làm (ví dụ hộp thoại BOX) để sửa thông số. Mô hình tự cập nhật theo.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><b>Click chuột phải</b> vào biểu tượng trên Timeline, rồi chọn <b>Edit Feature</b>. Cách nhanh hơn: <b>nháy đúp</b> vào biểu tượng đó.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+        <div class="mock">
+          <div class="mock-row">
+            <div style="flex-basis:340px">
+              <div class="fx" style="min-width:0">
+                <div class="fx-timeline" style="height:44px"><span class="fx-ico">⏮</span><span class="fx-ico">◀</span><span class="fx-ico">▶</span><span class="fx-ico">⏭</span><span class="feat" style="outline:2px solid var(--accent)">▣</span><span class="marker"></span></div>
+              </div>
+              <div class="fx-menu" style="margin:6px 0 0 120px">
+                <div class="hl">Edit Feature</div>
+                <div>Rename</div>
+                <div class="dim">Suppress Features</div>
+                <hr />
+                <div class="dim">Delete</div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-caption">Chuột phải vào biểu tượng Box trên Timeline. Các lệnh khác trong menu sẽ được học ở những bài sau.</p>
+        </div>
+
+        <!-- BÀI TẬP 3 -->
+        <section class="exercise" id="bai-tap-3">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 3</span>
+            <span class="exercise-title">Thực hành trong Fusion: sắp xếp, lưu và quản lý phiên bản</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Tạo nơi chứa bài tập cho cả khóa học, lưu khối hộp từ Bài 02 thành 2 phiên bản, mở lại bản cũ và sao lưu ra máy.</span>
+              <b>Chuẩn bị</b><span>Khối hộp 50 × 30 × 20 từ Bài 02. Nếu đã đóng mất, hãy tạo lại bằng <span class="path"><span>CREATE</span><span>Box</span></span> như Bài 02.</span>
+              <b>Thời gian</b><span>Khoảng 15 phút</span>
+            </div>
+
+            <ul class="task-list" data-key="bai03-thuc-hanh">
+              <li><label><input type="checkbox" /><span>
+                <b>A1.</b> Bấm <b>⊞</b> ở đầu Thanh ứng dụng để mở <b>Data Panel</b>.
+                <span class="expect">Một bảng hiện ra bên trái, đầu bảng là tên Team của bạn và danh sách Project.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>A2.</b> Bấm <b>New Project</b>, gõ tên <code>Hoc Fusion 360</code>, rồi nhấn <kbd>Enter</kbd>.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>A3.</b> Click vào Project vừa tạo để mở nó. Bấm <b>New Folder</b>, gõ <code>Phan-1</code>, rồi nhấn <kbd>Enter</kbd>.
+                <span class="expect">Trong Project có thư mục <b>Phan-1</b>.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>A4.</b> Bấm <b>⊞</b> lần nữa để đóng Data Panel.
+              </span></label></li>
+
+              <li><label><input type="checkbox" /><span>
+                <b>B1.</b> Trong Browser, bấm <b>▸</b> cạnh <b>Document Settings</b> để mở nhánh. Rê chuột lên dòng <b>Units</b> rồi bấm <b>✎</b>.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>B2.</b> Ở <b>Unit Type</b>, chọn <b>Millimeter</b> rồi bấm <b>OK</b>.
+                <span class="expect">Dòng Units trong Browser hiện <b>mm</b>.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>B3.</b> Mở <span class="path"><span>Ảnh đại diện</span><span>Preferences</span><span>Default Units</span><span>Design</span></span>, đặt <b>Default units for Design = Millimeter</b>, rồi bấm <b>OK</b>.
+                <span class="sub">Từ giờ mọi thiết kế mới đều dùng mm. Bạn chỉ cần làm việc này một lần.</span>
+              </span></label></li>
+
+              <li><label><input type="checkbox" /><span>
+                <b>C1.</b> Nhấn <kbd>Ctrl</kbd>+<kbd>S</kbd>. Ở ô <b>Name</b>, gõ <code>Bai03-Hop</code>.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>C2.</b> Bấm <b>▾</b> ở <b>Location</b>, chọn <b>Hoc Fusion 360 ▸ Phan-1</b>, rồi bấm <b>Save</b>.
+                <span class="expect">Tab tài liệu đổi tên thành <code>Bai03-Hop v1</code>.</span>
+              </span></label></li>
+
+              <li><label><input type="checkbox" /><span>
+                <b>D1.</b> Trên Timeline, <b>nháy đúp</b> vào biểu tượng hộp (hoặc chuột phải ▸ <b>Edit Feature</b>).
+                <span class="expect">Hộp thoại BOX mở lại với các giá trị cũ: 50, 30, 20.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>D2.</b> Đổi <b>Height</b> thành <code>20 + 15</code> rồi bấm <b>OK</b>.
+                <span class="expect">Khối hộp cao lên. Mở lại Edit Feature sẽ thấy Height = 35 mm. Tên tab có thêm dấu <b>*</b> vì có thay đổi chưa lưu.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>D3.</b> Nhấn <kbd>Ctrl</kbd>+<kbd>S</kbd>, ghi mô tả <code>Tang chieu cao 35 mm</code>, rồi bấm <b>OK</b>.
+                <span class="expect">Tab hiện <code>Bai03-Hop v2</code>.</span>
+              </span></label></li>
+
+              <li><label><input type="checkbox" /><span>
+                <b>E1.</b> Mở Data Panel ▸ <b>Hoc Fusion 360</b> ▸ <b>Phan-1</b>, rồi click vào file <b>Bai03-Hop</b> và xem phần <b>Versions</b>.
+                <span class="expect">Có hai dòng: <b>V2</b> kèm mô tả bạn vừa ghi, và <b>V1</b>.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>E2.</b> Mở phiên bản <b>V1</b> (chọn V1 rồi bấm <b>Open</b>).
+                <span class="expect">Một tab mới mở ra với khối hộp cao 20 mm. Nhấn <b>Fit</b> (nháy đúp nút giữa) rồi dùng ViewCube ▸ <b>FRONT</b> để so chiều cao với tab V2.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>E3.</b> Đóng tab V1 bằng dấu <b>×</b> trên tab. Nếu được hỏi có lưu không, chọn <b>không lưu</b> (Don't Save).
+                <span class="sub">Nếu lưu, Fusion sẽ tạo V3 từ bản cũ. Đây chính là cách “quay về” một bản cũ khi bạn thật sự cần.</span>
+              </span></label></li>
+
+              <li><label><input type="checkbox" /><span>
+                <b>F1.</b> Ở tab <code>Bai03-Hop v2</code>, mở <span class="path"><span>File ▾</span><span>Export</span></span>.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>F2.</b> Ở <b>Type</b>, chọn <b>Fusion Archive (*.f3d)</b>. Đánh dấu <b>Save to my computer</b>, chọn một thư mục trên máy rồi bấm <b>Export</b>.
+                <span class="expect">Trong thư mục đó có file <code>Bai03-Hop.f3d</code>. Đây là bản sao lưu của bạn.</span>
+              </span></label></li>
+            </ul>
+            <div class="progress" data-for="bai03-thuc-hanh"><i></i></div>
+            <p class="progress-label" data-for="bai03-thuc-hanh"></p>
+          </div>
+        </section>
+
+        <h2 id="tom-tat">Tóm tắt và kiểm tra</h2>
+        <div class="summary-grid">
+          <div><b>Cấu trúc dữ liệu</b><span>Team → Project → Folder → Design → Version. Tất cả nằm trên đám mây.</span></div>
+          <div><b>Lưu file</b><span><kbd>Ctrl</kbd>+<kbd>S</kbd>. Mỗi lần lưu là một phiên bản mới, nên ghi mô tả ngắn.</span></div>
+          <div><b>Đơn vị</b><span>Document Settings ▸ Units cho file hiện tại; Preferences ▸ Default Units cho file mới.</span></div>
+          <div><b>Sửa bước cũ</b><span>Nháy đúp biểu tượng trên Timeline (Edit Feature). Mô hình tự cập nhật.</span></div>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-q">Bạn lỡ sửa hỏng thiết kế và đã lưu thành V5. Bạn muốn dùng lại V3. Cách đúng là gì?</p>
+          <div class="quiz-options">
+            <button data-why="Undo không đi qua được các lần lưu và các phiên bản.">Nhấn Ctrl+Z thật nhiều lần</button>
+            <button data-correct data-why="Mọi phiên bản cũ đều được giữ lại. Promote biến V3 thành phiên bản mới nhất (V6).">Data Panel ▸ Versions ▸ chọn V3 ▸ Promote</button>
+            <button data-why="Không cần làm lại; phiên bản cũ vẫn còn.">Xóa file và làm lại từ đầu</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-q">Bạn muốn thử một kiểu dáng khác cho khối hộp nhưng vẫn giữ lịch sử của file gốc gọn gàng. Nên dùng lệnh nào?</p>
+          <div class="quiz-options">
+            <button data-correct data-why="Save As tạo một file mới, tách biệt với file gốc.">Save As</button>
+            <button data-why="Save sẽ thêm phiên bản vào chính file gốc.">Save</button>
+            <button data-why="Export tạo file trên máy tính, không phải một thiết kế mới trong Project để làm tiếp.">Export</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="callout tip">
+          <span class="callout-icon">🎓</span>
+          <p><strong>Hoàn thành Phần 1!</strong> Bạn đã cài xong Fusion, nắm giao diện, điều hướng thành thạo và biết quản lý file. Phần 2 sẽ bắt đầu với <b>Sketch</b>, nền móng của mọi mô hình 3D.</p>
+        </div>
+      </article>
+
+      <nav class="pager" data-slot="pager"></nav>
+    </main>
+
+    <aside class="toc">
+      <div class="toc-title">Trong bài này</div>
+      <ul data-slot="toc"></ul>
+    </aside>
+  </div>
+
+  <script src="../js/outline.js"></script>
+  <script src="../js/lesson.js"></script>
+</body>
+</html>

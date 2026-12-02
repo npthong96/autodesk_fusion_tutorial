@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài học — Fusion 360 cho người mới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/lesson.css" />
+</head>
+<body data-lesson="02">
+
+  <header class="site-header">
+    <div class="container" style="max-width:1320px">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">F3</span>
+        Fusion 360 <small>cho người mới</small>
+      </a>
+      <button class="nav-toggle" data-toggle="#sidebar" aria-expanded="false" aria-label="Mở danh sách bài">☰ Bài học</button>
+      <nav class="nav">
+        <a href="../index.html#gioi-thieu">Giới thiệu</a>
+        <a href="../index.html#dan-bai">Dàn bài</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+    <aside class="sidebar" id="sidebar" data-slot="sidebar"></aside>
+
+    <main class="lesson-main">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / <a href="../index.html#dan-bai">Dàn bài</a></div>
+
+      <header class="lesson-header">
+        <div class="lesson-part" data-slot="part"></div>
+        <h1 data-slot="title"></h1>
+        <div class="lesson-meta" data-slot="meta"></div>
+      </header>
+
+      <article class="prose">
+
+        <h2 id="muc-tieu">Mục tiêu bài học</h2>
+        <ul>
+          <li>Gọi đúng tên 8 vùng chính trên giao diện Fusion.</li>
+          <li>Xoay, dịch và phóng to/thu nhỏ khung nhìn bằng chuột một cách thành thạo.</li>
+          <li>Dùng ViewCube để nhảy nhanh đến các hướng nhìn chuẩn.</li>
+          <li>Tạo một khối hộp đơn giản để có vật thể mà luyện tập.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-icon">🧰</span>
+          <p><strong>Công cụ mới trong bài:</strong> Workspace, Toolbar, Tìm lệnh (<kbd>S</kbd>), Undo/Redo, Browser, Ẩn/Hiện (<kbd>V</kbd>), Orbit, Pan, Zoom, Fit, Look At, ViewCube, Preferences, Visual Style, Marking Menu, Box.</p>
+        </div>
+
+        <!-- ============ BẢN ĐỒ GIAO DIỆN ============ -->
+        <h2 id="ban-do">Bản đồ giao diện</h2>
+        <p>Cửa sổ Fusion chia thành 8 vùng. <strong>Rê chuột lên từng dòng chú thích</strong> bên dưới để thấy vùng tương ứng sáng lên trên hình.</p>
+
+        <div class="mock mock-group">
+          <div class="mock-scroll">
+            <div class="fx">
+              <div class="fx-appbar" data-region="appbar">
+                <span class="fx-ico">⊞</span><span class="fx-ico">File ▾</span><span class="fx-ico">💾</span><span class="fx-ico">↶</span><span class="fx-ico">↷</span>
+                <div class="fx-tab"><b>Untitled</b> ×</div><span class="fx-ico">＋</span>
+                <span class="fx-spacer"></span><span class="fx-ico">?</span><span class="fx-avatar">AB</span>
+                <span class="fx-pin" style="right:44px;top:6px">1</span>
+              </div>
+              <div class="fx-toolbar" data-region="toolbar">
+                <div class="fx-ws" data-region="ws">DESIGN ▾<span class="fx-pin" style="left:-6px;top:-8px">2</span></div>
+                <div class="fx-tb-main">
+                  <div class="fx-tabs"><span class="on">SOLID</span><span>SURFACE</span><span>MESH</span><span>SHEET METAL</span><span>PLASTIC</span><span>UTILITIES</span><span>MANAGE</span></div>
+                  <div class="fx-groups">
+                    <div class="fx-group"><i>▣</i><span>CREATE ▾</span></div>
+                    <div class="fx-group"><i>◩</i><span>MODIFY ▾</span></div>
+                    <div class="fx-group"><i>⚙</i><span>ASSEMBLE ▾</span></div>
+                    <div class="fx-group"><i>◇</i><span>CONSTRUCT ▾</span></div>
+                    <div class="fx-group"><i>⌖</i><span>INSPECT ▾</span></div>
+                    <div class="fx-group"><i>⤓</i><span>INSERT ▾</span></div>
+                    <div class="fx-group"><i>⬚</i><span>SELECT ▾</span></div>
+                  </div>
+                </div>
+                <span class="fx-pin" style="right:12px;top:14px">3</span>
+              </div>
+              <div class="fx-body">
+                <div class="fx-browser" data-region="browser">
+                  <div class="fx-panel-title"><span>BROWSER</span><span>«</span></div>
+                  <ul class="fx-tree">
+                    <li><span class="tw">▾</span>◻ (Unsaved)</li>
+                    <li class="lvl1"><span class="tw">▸</span>⚙ Document Settings</li>
+                    <li class="lvl1"><span class="tw">▸</span>📷 Named Views</li>
+                    <li class="lvl1"><span class="tw">▸</span>✛ Origin</li>
+                    <li class="lvl1"><span class="tw">▾</span>📁 Bodies</li>
+                    <li class="lvl2"><span class="eye">👁</span>▣ Body1</li>
+                  </ul>
+                  <span class="fx-pin" style="right:10px;bottom:10px">4</span>
+                </div>
+                <div class="fx-canvas" data-region="canvas">
+                  <div class="fx-grid"></div>
+                  <div class="fx-box3d">
+                    <svg viewBox="0 0 120 90"><polygon points="20,25 60,10 100,25 60,40" fill="#e8ecf0" stroke="#30363d"/><polygon points="20,25 60,40 60,80 20,65" fill="#b9c1cb" stroke="#30363d"/><polygon points="60,40 100,25 100,65 60,80" fill="#9aa5b2" stroke="#30363d"/></svg>
+                  </div>
+                  <div class="fx-viewcube" data-region="viewcube"><span class="home">⌂</span><div class="vc"><b class="f">FRONT</b><b class="r">RIGHT</b><b class="t">TOP</b></div><span class="fx-pin" style="left:-14px;bottom:-4px">6</span></div>
+                  <div class="fx-navbar" data-region="navbar"><span class="fx-ico">⟲</span><span class="fx-ico">⊙</span><span class="fx-ico">✋</span><span class="fx-ico">🔍</span><span class="fx-ico">⤢</span><span class="sep"></span><span class="fx-ico">▦</span><span class="fx-ico">#</span><span class="fx-ico">▢</span><span class="fx-pin" style="right:-26px;top:3px">7</span></div>
+                  <span class="fx-pin" style="left:16px;top:16px">5</span>
+                </div>
+              </div>
+              <div class="fx-timeline" data-region="timeline"><span class="fx-ico">⏮</span><span class="fx-ico">◀</span><span class="fx-ico">▶</span><span class="fx-ico">⏭</span><span class="feat">▣</span><span class="marker"></span><span class="fx-pin" style="left:200px;top:7px">8</span></div>
+            </div>
+          </div>
+          <ul class="legend">
+            <li data-hl="appbar"><span class="n">1</span><span><b>Thanh ứng dụng</b> (Application Bar): mở Data Panel, menu File, Lưu, Undo/Redo, các tab tài liệu đang mở, tài khoản.</span></li>
+            <li data-hl="ws"><span class="n">2</span><span><b>Workspace</b>: chọn “chế độ làm việc” (thiết kế, render, CAM…).</span></li>
+            <li data-hl="toolbar"><span class="n">3</span><span><b>Toolbar</b> (thanh công cụ): các tab và nhóm lệnh của workspace đang chọn.</span></li>
+            <li data-hl="browser"><span class="n">4</span><span><b>Browser</b>: cây liệt kê mọi thứ có trong thiết kế.</span></li>
+            <li data-hl="canvas"><span class="n">5</span><span><b>Canvas</b> (vùng làm việc): nơi hiển thị và thao tác với mô hình.</span></li>
+            <li data-hl="viewcube"><span class="n">6</span><span><b>ViewCube</b>: khối lập phương để đổi hướng nhìn nhanh.</span></li>
+            <li data-hl="navbar"><span class="n">7</span><span><b>Thanh điều hướng</b> (Navigation Bar): công cụ xoay, dịch, zoom và tùy chọn hiển thị.</span></li>
+            <li data-hl="timeline"><span class="n">8</span><span><b>Timeline</b>: dòng thời gian ghi lại từng bước bạn đã làm.</span></li>
+          </ul>
+          <p class="mock-caption">Giao diện Fusion tối giản. Trên máy thật có nhiều biểu tượng hơn, nhưng vị trí các vùng giống hệt.</p>
+        </div>
+
+        <!-- BÀI TẬP 1 -->
+        <section class="exercise" id="bai-tap-1">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 1</span>
+            <span class="exercise-title">Tìm đúng vùng giao diện</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Nhớ vị trí 8 vùng mà không cần nhìn số.</span>
+              <b>Cách làm</b><span>Đọc tên vùng trên thanh nhắc, rồi click vào vùng đó trên hình. Vùng chọn đúng sẽ viền xanh lá, chọn sai sẽ viền đỏ.</span>
+            </div>
+            <div class="region-game" data-targets='[["appbar","Thanh ứng dụng (Application Bar)"],["ws","Workspace"],["toolbar","Toolbar"],["browser","Browser"],["canvas","Canvas"],["viewcube","ViewCube"],["navbar","Thanh điều hướng"],["timeline","Timeline"]]'>
+              <div class="region-game-bar">
+                <span class="prompt"></span><span class="score"></span>
+                <button class="btn-sm restart" type="button">↻ Chơi lại</button>
+              </div>
+              <div class="mock-scroll">
+                <div class="fx">
+                  <div class="fx-appbar" data-region="appbar">
+                    <span class="fx-ico">⊞</span><span class="fx-ico">File ▾</span><span class="fx-ico">💾</span><span class="fx-ico">↶</span><span class="fx-ico">↷</span>
+                    <div class="fx-tab"><b>Untitled</b> ×</div><span class="fx-ico">＋</span>
+                    <span class="fx-spacer"></span><span class="fx-ico">?</span><span class="fx-avatar">AB</span>
+                  </div>
+                  <div class="fx-toolbar" data-region="toolbar">
+                    <div class="fx-ws" data-region="ws">DESIGN ▾</div>
+                    <div class="fx-tb-main">
+                      <div class="fx-tabs"><span class="on">SOLID</span><span>SURFACE</span><span>MESH</span><span>SHEET METAL</span><span>PLASTIC</span><span>UTILITIES</span><span>MANAGE</span></div>
+                      <div class="fx-groups">
+                        <div class="fx-group"><i>▣</i><span>CREATE ▾</span></div>
+                        <div class="fx-group"><i>◩</i><span>MODIFY ▾</span></div>
+                        <div class="fx-group"><i>⚙</i><span>ASSEMBLE ▾</span></div>
+                        <div class="fx-group"><i>◇</i><span>CONSTRUCT ▾</span></div>
+                        <div class="fx-group"><i>⌖</i><span>INSPECT ▾</span></div>
+                        <div class="fx-group"><i>⤓</i><span>INSERT ▾</span></div>
+                        <div class="fx-group"><i>⬚</i><span>SELECT ▾</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="fx-body" style="height:240px">
+                    <div class="fx-browser" data-region="browser">
+                      <div class="fx-panel-title"><span>BROWSER</span><span>«</span></div>
+                      <ul class="fx-tree">
+                        <li><span class="tw">▾</span>◻ (Unsaved)</li>
+                        <li class="lvl1"><span class="tw">▸</span>⚙ Document Settings</li>
+                        <li class="lvl1"><span class="tw">▸</span>📷 Named Views</li>
+                        <li class="lvl1"><span class="tw">▸</span>✛ Origin</li>
+                      </ul>
+                    </div>
+                    <div class="fx-canvas" data-region="canvas">
+                      <div class="fx-grid"></div>
+                      <div class="fx-viewcube" data-region="viewcube"><span class="home">⌂</span><div class="vc"><b class="f">FRONT</b><b class="r">RIGHT</b><b class="t">TOP</b></div></div>
+                      <div class="fx-navbar" data-region="navbar"><span class="fx-ico">⟲</span><span class="fx-ico">⊙</span><span class="fx-ico">✋</span><span class="fx-ico">🔍</span><span class="fx-ico">⤢</span><span class="sep"></span><span class="fx-ico">▦</span><span class="fx-ico">#</span><span class="fx-ico">▢</span></div>
+                    </div>
+                  </div>
+                  <div class="fx-timeline" data-region="timeline"><span class="fx-ico">⏮</span><span class="fx-ico">◀</span><span class="fx-ico">▶</span><span class="fx-ico">⏭</span><span class="marker"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ CÁC CÔNG CỤ TRÊN THANH ỨNG DỤNG & TOOLBAR ============ -->
+        <h2 id="workspace-toolbar">Workspace và Toolbar</h2>
+        <p>Fusion có rất nhiều lệnh. Để không bị rối, các lệnh được xếp theo ba tầng: <strong>Workspace → Tab → Nhóm lệnh</strong>.</p>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⇆</span>
+            <span class="tool-card-name">Bộ chọn Workspace<small>Workspace switcher</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Chuyển giữa các “chế độ làm việc”. Mỗi workspace có bộ công cụ riêng. Ví dụ DESIGN để dựng hình, RENDER để làm ảnh đẹp.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Nút có chữ in hoa ở <b>đầu bên trái Toolbar</b> (mặc định ghi <b>DESIGN ▾</b>). Bấm vào để mở danh sách.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Workspace</th><th>Dùng để</th><th>Học ở bài</th></tr></thead>
+            <tbody>
+              <tr><td><b>DESIGN</b></td><td>Sketch, dựng mô hình 3D, lắp ráp</td><td>Bài 02–13</td></tr>
+              <tr><td><b>RENDER</b></td><td>Gán vật liệu, ánh sáng, xuất ảnh chân thực</td><td>Bài 15</td></tr>
+              <tr><td><b>MANUFACTURE</b></td><td>Tạo đường chạy dao CNC (CAM)</td><td>Bài 17</td></tr>
+              <tr><td><b>DRAWING</b></td><td>Bản vẽ kỹ thuật 2D</td><td>Bài 14</td></tr>
+              <tr><td>ANIMATION, SIMULATION, GENERATIVE DESIGN</td><td>Hoạt cảnh tháo lắp, mô phỏng độ bền, tối ưu hình dạng</td><td>Ngoài phạm vi khóa học</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p>Nếu Toolbar bỗng nhiên trông lạ, hãy kiểm tra xem bạn có lỡ chuyển sang workspace khác không. Chọn lại <b>DESIGN</b> là xong.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">▤</span>
+            <span class="tool-card-name">Toolbar: Tab và Nhóm lệnh<small>Toolbar tabs &amp; panels</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>
+              <p><b>Tab</b> (SOLID, SURFACE, MESH…) chia lệnh theo loại vật thể. Phần lớn khóa học dùng tab <b>SOLID</b>.</p>
+              <p><b>Nhóm lệnh</b> (CREATE, MODIFY…) gom các lệnh cùng mục đích. Chữ <b>▾</b> cạnh tên nhóm nghĩa là bấm vào sẽ mở danh sách đầy đủ.</p>
+            </dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Ngay dưới thanh ứng dụng. Trong tài liệu này, đường dẫn đến một lệnh được viết như sau: <span class="path"><span>SOLID</span><span>CREATE</span><span>Box</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có (xem công cụ Tìm lệnh bên dưới)</span></dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⌕</span>
+            <span class="tool-card-name">Tìm lệnh<small>Toolbox / Design Shortcuts</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Mở một ô tìm kiếm ngay tại con trỏ. Gõ vài chữ của tên lệnh (bằng tiếng Anh) rồi nhấn <kbd>Enter</kbd> để chạy lệnh. Đây là cách nhanh nhất khi bạn biết tên lệnh nhưng quên nó nằm ở nhóm nào.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Đưa chuột vào Canvas rồi nhấn phím tắt.</dd>
+            <dt>Phím tắt</dt>
+            <dd><kbd>S</kbd></dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">↶</span>
+            <span class="tool-card-name">Hoàn tác / Làm lại<small>Undo / Redo</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd><b>Undo</b> hủy thao tác vừa làm. <b>Redo</b> làm lại thao tác vừa hủy. Hãy mạnh dạn thử nghiệm, vì lúc nào bạn cũng quay lại được.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Hai mũi tên cong <b>↶ ↷</b> trên <b>Thanh ứng dụng</b>, cạnh biểu tượng Lưu.</dd>
+            <dt>Phím tắt</dt>
+            <dd>Undo: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (macOS: <kbd>⌘</kbd>+<kbd>Z</kbd>)<br />Redo: <kbd>Ctrl</kbd>+<kbd>Y</kbd> (macOS: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>)</dd>
+          </dl>
+        </div>
+
+        <div class="callout">
+          <span class="callout-icon">⎋</span>
+          <p><strong>Phím <kbd>Esc</kbd></strong> thoát lệnh đang chạy hoặc bỏ chọn đối tượng. Khi không chắc mình đang ở chế độ nào, cứ nhấn <kbd>Esc</kbd> một hai lần.</p>
+        </div>
+
+        <!-- ============ BROWSER ============ -->
+        <h2 id="browser">Browser và Timeline</h2>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">☰</span>
+            <span class="tool-card-name">Browser<small>Browser</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Liệt kê mọi thứ có trong thiết kế dưới dạng cây thư mục: cài đặt tài liệu, gốc tọa độ, các khối (Bodies), sketch… Bấm <b>▸</b> để mở một nhánh.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Cột bên trái Canvas, tiêu đề <b>BROWSER</b>. Nếu bị thu gọn, bấm vào chữ BROWSER để mở lại.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">👁</span>
+            <span class="tool-card-name">Ẩn / Hiện đối tượng<small>Show / Hide (Toggle Visibility)</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Tạm ẩn một đối tượng để nhìn những thứ phía sau. Đối tượng bị ẩn <b>không bị xóa</b>.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Biểu tượng <b>con mắt</b> cạnh tên đối tượng trong Browser (các phiên bản cũ dùng hình <b>bóng đèn</b>). Bấm một lần để ẩn, bấm lần nữa để hiện.</dd>
+            <dt>Phím tắt</dt>
+            <dd><kbd>V</kbd> (chọn đối tượng trước, rồi nhấn)</dd>
+          </dl>
+        </div>
+
+        <p>
+          <strong>Timeline</strong> ở đáy màn hình ghi lại từng bước bạn làm, mỗi bước là một biểu tượng nhỏ.
+          Ở bài này bạn chỉ cần biết là nó <em>có tồn tại</em>. Khi tạo khối hộp trong Bài tập 3, bạn sẽ thấy một biểu tượng mới hiện ra ở đó.
+          Bài 03 sẽ hướng dẫn cách dùng Timeline để sửa lại một bước cũ.
+        </p>
+
+        <!-- ============ ĐIỀU HƯỚNG ============ -->
+        <h2 id="dieu-huong">Điều hướng bằng chuột</h2>
+        <p>Đây là kỹ năng bạn sẽ dùng nhiều nhất. Fusion dùng <strong>nút giữa (con lăn)</strong> của chuột cho hầu hết thao tác nhìn:</p>
+
+        <div class="gestures">
+          <div class="gesture">
+            <svg viewBox="0 0 54 80"><rect class="body" x="3" y="3" width="48" height="74" rx="24"/><path class="btn" d="M3 30 V27 A24 24 0 0 1 27 3 V30 Z"/><path class="btn" d="M51 30 V27 A24 24 0 0 0 27 3 V30 Z"/><rect class="on" x="23" y="11" width="8" height="15" rx="4"/><path class="arrow" d="M14 52 h26 M36 48 l4 4 -4 4 M18 48 l-4 4 4 4"/></svg>
+            <h4>Pan</h4><p>Dịch khung nhìn</p>
+            <div class="combo">Giữ <b>nút giữa</b> + kéo</div>
+          </div>
+          <div class="gesture">
+            <svg viewBox="0 0 54 80"><rect class="body" x="3" y="3" width="48" height="74" rx="24"/><path class="btn" d="M3 30 V27 A24 24 0 0 1 27 3 V30 Z"/><path class="btn" d="M51 30 V27 A24 24 0 0 0 27 3 V30 Z"/><rect class="on" x="23" y="11" width="8" height="15" rx="4"/><path class="arrow" d="M27 42 v22 M23 46 l4 -4 4 4 M23 60 l4 4 4 -4"/></svg>
+            <h4>Zoom</h4><p>Phóng to / thu nhỏ</p>
+            <div class="combo"><b>Lăn</b> con lăn</div>
+          </div>
+          <div class="gesture">
+            <svg viewBox="0 0 54 80"><rect class="body" x="3" y="3" width="48" height="74" rx="24"/><path class="btn" d="M3 30 V27 A24 24 0 0 1 27 3 V30 Z"/><path class="btn" d="M51 30 V27 A24 24 0 0 0 27 3 V30 Z"/><rect class="on" x="23" y="11" width="8" height="15" rx="4"/><path class="arrow" d="M14 56 a13 8 0 1 0 6 -8 M20 44 v5 h-5"/></svg>
+            <h4>Orbit</h4><p>Xoay quanh mô hình</p>
+            <div class="combo"><kbd>Shift</kbd> + giữ <b>nút giữa</b> + kéo</div>
+          </div>
+          <div class="gesture">
+            <svg viewBox="0 0 54 80"><rect class="body" x="3" y="3" width="48" height="74" rx="24"/><path class="btn" d="M3 30 V27 A24 24 0 0 1 27 3 V30 Z"/><path class="btn" d="M51 30 V27 A24 24 0 0 0 27 3 V30 Z"/><rect class="on" x="23" y="11" width="8" height="15" rx="4"/><path class="arrow" d="M15 46 h-4 v-4 M39 46 h4 v-4 M15 62 h-4 v4 M39 62 h4 v4"/></svg>
+            <h4>Fit</h4><p>Đưa toàn bộ mô hình vào giữa màn hình</p>
+            <div class="combo"><b>Nháy đúp</b> nút giữa</div>
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p><strong>Zoom luôn hướng về vị trí con trỏ.</strong> Muốn phóng to chỗ nào thì đặt chuột vào chỗ đó rồi mới lăn. Cách này nhanh hơn nhiều so với zoom ở giữa rồi Pan đi tìm.</p>
+        </div>
+
+        <h3>Thanh điều hướng</h3>
+        <p>Nếu không có chuột 3 nút (ví dụ chỉ dùng touchpad), bạn dùng các công cụ trên <strong>Thanh điều hướng</strong> ở giữa đáy Canvas:</p>
+        <div class="navbar-demo">
+          <div class="hl"><i>⟲</i><span>Orbit</span></div>
+          <div class="hl"><i>⊙</i><span>Look At</span></div>
+          <div class="hl"><i>✋</i><span>Pan</span></div>
+          <div class="hl"><i>🔍</i><span>Zoom</span></div>
+          <div class="hl"><i>⤢</i><span>Fit</span></div>
+          <div class="sep"></div>
+          <div class="hl"><i>▦</i><span>Display Settings</span></div>
+          <div><i>#</i><span>Grid &amp; Snaps</span></div>
+          <div><i>▢</i><span>Viewports</span></div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⟲</span>
+            <span class="tool-card-name">Orbit · Pan · Zoom<small>Navigation tools</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd><b>Orbit</b> xoay camera quanh mô hình. <b>Pan</b> dịch camera sang ngang hoặc lên xuống. <b>Zoom</b> tiến lại gần hoặc lùi ra xa. Các công cụ này <b>chỉ đổi góc nhìn</b>, không làm mô hình thay đổi.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Thanh điều hướng ở đáy Canvas. Bấm vào một biểu tượng để bật chế độ đó, sau đó <b>kéo bằng chuột trái</b> trong Canvas. Nhấn <kbd>Esc</kbd> để tắt.</dd>
+            <dt>Phím tắt</dt>
+            <dd>Dùng chuột: Orbit = <kbd>Shift</kbd> + kéo nút giữa · Pan = kéo nút giữa · Zoom = lăn con lăn</dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⤢</span>
+            <span class="tool-card-name">Fit<small>Fit / Zoom to fit</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Tự động zoom và căn chỉnh để <b>toàn bộ mô hình nằm gọn trong màn hình</b>. Đây là “nút cứu hộ” khi bạn bị lạc vì zoom hoặc pan quá xa.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Thanh điều hướng, biểu tượng <b>⤢</b> (ngay sau Zoom).</dd>
+            <dt>Phím tắt</dt>
+            <dd>Nháy đúp <b>nút giữa</b> chuột</dd>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⊙</span>
+            <span class="tool-card-name">Look At<small>Look At</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Xoay camera để <b>nhìn thẳng vuông góc</b> vào một mặt bạn chọn. Rất hữu ích khi cần nhìn một mặt nghiêng không trùng hướng chuẩn nào.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Thanh điều hướng, biểu tượng thứ hai. Bấm <b>Look At</b>, sau đó click chuột trái vào mặt muốn nhìn.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <h3>ViewCube</h3>
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">◰</span>
+            <span class="tool-card-name">ViewCube<small>ViewCube</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>
+              <p>Nhảy ngay đến các hướng nhìn chuẩn và luôn cho bạn biết mình đang nhìn từ phía nào.</p>
+              <p>· Click một <b>mặt</b> (TOP, FRONT, RIGHT…) để nhìn thẳng vào mặt đó.<br />
+                 · Click một <b>cạnh</b> để nhìn chéo 45°.<br />
+                 · Click một <b>góc</b> để nhìn từ trên xuống theo kiểu 3 chiều (isometric).<br />
+                 · <b>Kéo</b> khối lập phương để xoay tự do.<br />
+                 · Biểu tượng <b>⌂ Home</b> hiện ra khi rê chuột tới gần ViewCube. Bấm vào để về góc nhìn mặc định.</p>
+            </dd>
+            <dt>Tìm ở đâu</dt>
+            <dd>Góc trên bên phải Canvas.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <!-- BÀI TẬP 2 -->
+        <section class="exercise" id="bai-tap-2">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 2</span>
+            <span class="exercise-title">Luyện điều hướng trên trình duyệt</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Làm quen tay với các thao tác điều hướng trước khi mở Fusion.</span>
+              <b>Cách làm</b><span>Khung bên dưới mô phỏng Canvas của Fusion, điều khiển y như trong Fusion (dùng chuột 3 nút). Làm hết danh sách nhiệm vụ, mỗi việc xong sẽ tự được gạch.</span>
+              <b>Không có chuột?</b><span>Bấm Orbit, Pan hoặc Zoom trên thanh điều hướng của khung rồi kéo bằng chuột trái hoặc ngón tay.</span>
+            </div>
+
+            <div class="nav-sim" data-nav-sim>
+              <div class="nav-sim-stage">
+                <div class="nav-sim-hint"><b>Kéo nút giữa</b>: Pan · <b>Shift + kéo nút giữa</b>: Orbit · <b>Lăn</b>: Zoom · <b>Nháy đúp nút giữa</b>: Fit</div>
+                <button class="nav-sim-home" type="button" title="Home">⌂</button>
+                <div class="nav-sim-cube"><div class="vc"></div></div>
+                <div class="nav-sim-scene"><div class="nav-sim-world"></div></div>
+                <div class="nav-sim-bar">
+                  <button type="button" data-mode="orbit">⟲ Orbit</button>
+                  <button type="button" data-mode="lookat">⊙ Look At</button>
+                  <button type="button" data-mode="pan">✋ Pan</button>
+                  <button type="button" data-mode="zoom">🔍 Zoom</button>
+                  <button type="button" data-act="fit">⤢ Fit</button>
+                  <button type="button" data-act="style">◐ Shaded</button>
+                </div>
+              </div>
+              <div class="nav-sim-tasks">
+                <h4>Nhiệm vụ</h4>
+                <ol>
+                  <li data-task="zoom">Zoom vào khối cam bằng con lăn</li>
+                  <li data-task="pan">Pan: dịch mô hình sang một bên</li>
+                  <li data-task="orbit">Orbit: xoay để nhìn mặt sau</li>
+                  <li data-task="fit">Fit: đưa mô hình về giữa màn hình</li>
+                  <li data-task="vc-top">Click TOP trên ViewCube</li>
+                  <li data-task="vc-front">Click FRONT trên ViewCube</li>
+                  <li data-task="vc-right">Click RIGHT trên ViewCube</li>
+                  <li data-task="home">Bấm ⌂ Home để về góc nhìn mặc định</li>
+                  <li data-task="lookat">Look At: bật rồi click vào một mặt của khối xám</li>
+                  <li data-task="style">Đổi kiểu hiển thị sang Wireframe (◐)</li>
+                </ol>
+                <p class="nav-sim-done">🎉 Xuất sắc! Bạn đã nắm được mọi thao tác điều hướng cơ bản.</p>
+              </div>
+            </div>
+            <div class="callout">
+              <span class="callout-icon">🔎</span>
+              <p><strong>Để ý ViewCube khi Orbit:</strong> nó xoay theo mô hình. Khi bị lạc hướng, hãy nhìn ViewCube để biết mình đang đứng ở phía nào.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ TÙY CHỈNH ============ -->
+        <h2 id="tuy-chinh">Tùy chỉnh cách điều hướng và hiển thị</h2>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">⚙</span>
+            <span class="tool-card-name">Preferences<small>Preferences</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Cài đặt chung cho Fusion: ngôn ngữ, cách điều hướng bằng chuột, đơn vị mặc định… Thay đổi ở đây áp dụng cho <b>mọi</b> thiết kế.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>Ảnh đại diện (góc trên phải)</span><span>Preferences</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <p>Nếu bạn đã quen một phần mềm CAD khác, có thể cho Fusion điều hướng giống phần mềm đó:</p>
+        <div class="mock">
+          <div class="fx-dialog" style="width:420px">
+            <div class="fx-dialog-title">PREFERENCES <span>✕</span></div>
+            <div class="fx-dialog-body">
+              <div class="fx-row"><label>General</label><div class="fx-field sel">▸ đang chọn</div></div>
+              <div class="fx-row"><label>Language</label><div class="fx-field">English <span class="caret">▾</span></div></div>
+              <div class="fx-row"><label>Pan, Zoom, Orbit shortcuts</label><div class="fx-field is-focus">Fusion <span class="caret">▾</span></div></div>
+              <div class="fx-row"><label>Reverse zoom direction</label><div class="fx-field">☐</div></div>
+            </div>
+            <div class="fx-dialog-foot"><span class="fx-btn">Cancel</span><span class="fx-btn">Apply</span><span class="fx-btn primary">OK</span></div>
+          </div>
+          <p class="mock-caption">Mục General trong Preferences. Danh sách “Pan, Zoom, Orbit shortcuts” có các kiểu Fusion, Alias, Inventor, SolidWorks, Tinkercad.</p>
+        </div>
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Khóa học này dùng kiểu mặc định “Fusion”.</strong> Nếu bạn đổi sang kiểu khác, các hướng dẫn chuột trong bài sẽ không còn khớp.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">▦</span>
+            <span class="tool-card-name">Kiểu hiển thị<small>Display Settings ▸ Visual Style</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Đổi cách vẽ mô hình trên màn hình. Kiểu <b>Shaded</b> tô màu các mặt. Kiểu <b>Wireframe</b> chỉ vẽ các cạnh, giúp nhìn xuyên qua vật thể để thấy chi tiết bên trong.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>Thanh điều hướng</span><span>Display Settings ▦</span><span>Visual Style</span></span></dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+        <div class="mock">
+          <div class="mock-row">
+            <div class="fx-menu">
+              <div class="hl">Visual Style <span>▸</span></div>
+              <div>Environment <span>▸</span></div>
+              <div>Effects <span>▸</span></div>
+              <div>Object Visibility <span>▸</span></div>
+              <div>Camera <span>▸</span></div>
+            </div>
+            <div class="fx-menu">
+              <div>Shaded</div>
+              <div>Shaded with Hidden Edges</div>
+              <div class="hl">✓ Shaded with Visible Edges Only</div>
+              <div>Wireframe</div>
+              <div>Wireframe with Hidden Edges</div>
+              <div>Wireframe with Visible Edges Only</div>
+            </div>
+          </div>
+          <p class="mock-caption">Menu Display Settings (trái) và menu con Visual Style (phải). Mặc định là “Shaded with Visible Edges Only”.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">◎</span>
+            <span class="tool-card-name">Marking Menu<small>Marking Menu</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Một menu hình tròn bung ra quanh con trỏ, chứa các lệnh hay dùng. Nhờ vậy bạn không phải đưa chuột lên tận Toolbar. Vòng tròn có thêm một menu phụ dạng danh sách bên dưới.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><b>Click chuột phải</b> vào chỗ trống trong Canvas.</dd>
+            <dt>Phím tắt</dt>
+            <dd>Chuột phải</dd>
+          </dl>
+        </div>
+        <div class="mock">
+          <div class="mm">
+            <span style="left:50%;top:8%">Repeat …</span>
+            <span style="left:85%;top:28%">Press Pull</span>
+            <span class="hl" style="left:88%;top:62%">Redo</span>
+            <span style="left:50%;top:92%">Sketch</span>
+            <span class="hl" style="left:12%;top:62%">Undo</span>
+            <span style="left:15%;top:28%">Delete</span>
+            <span class="cursor" style="left:53%;top:53%">↖</span>
+          </div>
+          <p class="mock-caption">Marking Menu (giản lược). Hiện ta mới dùng Undo/Redo trong đó; các lệnh khác sẽ được giới thiệu ở những bài sau.</p>
+        </div>
+
+        <!-- ============ BOX ============ -->
+        <h2 id="khoi-hop">Tạo vật thể để luyện tập: khối hộp</h2>
+        <p>Để luyện điều hướng trong Fusion thật, ta cần một vật thể trên Canvas. Lệnh <b>Box</b> tạo khối hộp chỉ với vài click. Đây là cách nhanh nhất để có vật thể khi bạn chưa học Sketch.</p>
+
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-card-icon">▣</span>
+            <span class="tool-card-name">Box<small>Box</small></span>
+            <span class="tool-card-badge">Công cụ mới</span>
+          </div>
+          <dl>
+            <dt>Dùng để</dt>
+            <dd>Tạo nhanh một khối hộp chữ nhật bằng cách nhập dài × rộng × cao. Hợp để làm vật mẫu hoặc các khối đơn giản. Ở Phần 3 bạn sẽ học cách dựng khối linh hoạt hơn từ Sketch.</dd>
+            <dt>Tìm ở đâu</dt>
+            <dd><span class="path"><span>DESIGN</span><span>SOLID</span><span>CREATE ▾</span><span>Box</span></span><br />Hoặc nhấn <kbd>S</kbd>, gõ <code>box</code>, rồi nhấn <kbd>Enter</kbd>.</dd>
+            <dt>Phím tắt</dt>
+            <dd><span class="no-key">Không có</span></dd>
+          </dl>
+        </div>
+
+        <div class="mock">
+          <div class="mock-row">
+            <div class="fx-dialog">
+              <div class="fx-dialog-title">BOX <span>✕</span></div>
+              <div class="fx-dialog-body">
+                <div class="fx-row"><label>Plane</label><div class="fx-field"><span class="fx-pill">✕ 1 selected</span></div></div>
+                <div class="fx-row"><label>Length</label><div class="fx-field is-focus">50 mm</div></div>
+                <div class="fx-row"><label>Width</label><div class="fx-field">30 mm</div></div>
+                <div class="fx-row"><label>Height</label><div class="fx-field">20 mm</div></div>
+                <div class="fx-row"><label>Operation</label><div class="fx-field">⊕ New Body <span class="caret">▾</span></div></div>
+              </div>
+              <div class="fx-dialog-foot"><span class="fx-btn">Cancel</span><span class="fx-btn primary">OK</span></div>
+            </div>
+          </div>
+          <p class="mock-caption">Hộp thoại BOX với kích thước dùng trong Bài tập 3.</p>
+        </div>
+
+        <!-- BÀI TẬP 3 -->
+        <section class="exercise" id="bai-tap-3">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 3</span>
+            <span class="exercise-title">Thực hành trong Fusion: khối hộp 50 × 30 × 20</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Tạo một khối hộp, rồi dùng mọi công cụ điều hướng vừa học để quan sát nó.</span>
+              <b>Công cụ dùng</b><span>Box, Orbit, Pan, Zoom, Fit, ViewCube, Look At, Visual Style, Ẩn/Hiện, Undo/Redo</span>
+              <b>Thời gian</b><span>Khoảng 10 phút</span>
+            </div>
+
+            <h3>Phần A: Tạo khối hộp</h3>
+            <ol class="steps">
+              <li>Mở Fusion. Nếu chưa có tab <b>Untitled</b> nào, bấm <b>＋</b> trên thanh ứng dụng để mở một thiết kế mới.</li>
+              <li>Kiểm tra Workspace ở góc trái Toolbar đang là <b>DESIGN</b> và tab <b>SOLID</b> đang được chọn.</li>
+              <li>Bấm <span class="path"><span>CREATE ▾</span><span>Box</span></span>.
+                <span class="expect">Ba mặt phẳng màu cam nhạt hiện ra giữa Canvas, giao nhau tại gốc tọa độ.</span></li>
+              <li>Click vào <b>mặt phẳng nằm ngang</b>, tức mặt song song với lưới nền.
+                <span class="sub">Fusion sẽ tự xoay camera để bạn nhìn thẳng xuống mặt phẳng đó.</span></li>
+              <li>Click một điểm bất kỳ để đặt góc thứ nhất, di chuột ra xa, rồi click điểm thứ hai để tạo đáy hộp.
+                <span class="expect">Một hình chữ nhật hiện ra, kèm một mũi tên để kéo chiều cao. Hộp thoại BOX mở ở bên phải.</span></li>
+              <li>Trong hộp thoại BOX, nhập <b>Length = 50</b>, <b>Width = 30</b>, <b>Height = 20</b>. Mỗi ô nhập xong thì bấm sang ô tiếp theo.
+                <span class="sub">Nếu đơn vị hiển thị không phải <code>mm</code>, đừng lo. Bài 03 sẽ hướng dẫn chỉnh đơn vị.</span></li>
+              <li>Giữ <b>Operation = New Body</b>, rồi bấm <b>OK</b>.
+                <span class="expect">Trên Canvas có một khối hộp. Trong Browser xuất hiện nhánh <b>Bodies ▸ Body1</b>, và trên Timeline có thêm một biểu tượng hộp.</span></li>
+            </ol>
+
+            <h3>Phần B: Quan sát bằng chuột</h3>
+            <ol class="steps">
+              <li>Đặt chuột vào <b>một góc của khối hộp</b>, rồi lăn con lăn ra phía trước để zoom vào.
+                <span class="expect">Góc hộp to dần và vẫn nằm dưới con trỏ.</span></li>
+              <li>Giữ <b>nút giữa</b> và kéo để <b>Pan</b> khối hộp sang mép trái màn hình.</li>
+              <li>Giữ <kbd>Shift</kbd> + <b>nút giữa</b> và kéo sang ngang để <b>Orbit</b>, cho đến khi bạn nhìn thấy mặt sau của hộp.
+                <span class="sub">Nhìn ViewCube: mặt <b>BACK</b> giờ hướng về phía bạn.</span></li>
+              <li><b>Nháy đúp nút giữa</b> để <b>Fit</b>.
+                <span class="expect">Khối hộp quay về giữa màn hình, vừa khung nhìn.</span></li>
+            </ol>
+
+            <h3>Phần C: ViewCube và Look At</h3>
+            <ol class="steps">
+              <li>Click mặt <b>TOP</b> trên ViewCube.
+                <span class="expect">Bạn nhìn thẳng từ trên xuống, thấy hình chữ nhật 50 × 30.</span></li>
+              <li>Click mặt <b>FRONT</b>, rồi mặt <b>RIGHT</b>. Để ý khối hộp “mỏng” hay “dày” ở từng hướng.</li>
+              <li>Click một <b>góc</b> của ViewCube (chỗ giao của ba mặt).
+                <span class="expect">Bạn thấy ba mặt của hộp cùng lúc, góc nhìn kiểu 3 chiều.</span></li>
+              <li>Rê chuột lại gần ViewCube và bấm biểu tượng <b>⌂ Home</b>.</li>
+              <li>Bấm <b>Look At ⊙</b> trên thanh điều hướng, sau đó click vào <b>mặt trên</b> của khối hộp.
+                <span class="expect">Kết quả giống như khi click TOP trên ViewCube. Khác biệt là Look At dùng được với <em>bất kỳ</em> mặt nào, kể cả mặt nghiêng.</span></li>
+              <li>Nháy đúp nút giữa để Fit, rồi bấm ⌂ Home.</li>
+            </ol>
+
+            <h3>Phần D: Hiển thị, ẩn/hiện và hoàn tác</h3>
+            <ol class="steps">
+              <li>Mở <span class="path"><span>Display Settings ▦</span><span>Visual Style</span><span>Wireframe</span></span>.
+                <span class="expect">Khối hộp chỉ còn các cạnh, bạn nhìn xuyên qua được.</span></li>
+              <li>Đổi lại về <b>Shaded with Visible Edges Only</b>.</li>
+              <li>Trong Browser, mở nhánh <b>Bodies</b> và bấm biểu tượng <b>con mắt</b> cạnh <b>Body1</b>.
+                <span class="expect">Khối hộp biến mất khỏi Canvas nhưng vẫn còn tên trong Browser (tên bị làm mờ).</span></li>
+              <li>Click vào tên <b>Body1</b> trong Browser, rồi nhấn <kbd>V</kbd>.
+                <span class="expect">Khối hộp hiện lại.</span></li>
+              <li>Nhấn <kbd>Ctrl</kbd>+<kbd>Z</kbd> vài lần cho đến khi khối hộp biến mất hẳn và biểu tượng trên Timeline cũng mất.
+                <span class="sub">Để ý: thao tác đổi góc nhìn <b>không</b> nằm trong danh sách Undo. Undo chỉ hủy những thay đổi trên thiết kế.</span></li>
+              <li>Click chuột phải vào chỗ trống trên Canvas để mở <b>Marking Menu</b>, rồi chọn <b>Redo</b> cho đến khi khối hộp quay lại.
+                <span class="expect">Khối hộp 50 × 30 × 20 xuất hiện lại. <b>Giữ nguyên cửa sổ này</b>, Bài 03 sẽ lưu nó lại.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <h2 id="phim-tat">Bảng phím tắt của bài</h2>
+        <div class="table-wrap">
+          <table class="table kbd-table">
+            <thead><tr><th>Thao tác</th><th>Windows</th><th>macOS</th></tr></thead>
+            <tbody>
+              <tr><td>Pan</td><td colspan="2">Giữ nút giữa + kéo</td></tr>
+              <tr><td>Orbit</td><td colspan="2"><kbd>Shift</kbd> + giữ nút giữa + kéo</td></tr>
+              <tr><td>Zoom</td><td colspan="2">Lăn con lăn (zoom về phía con trỏ)</td></tr>
+              <tr><td>Fit</td><td colspan="2">Nháy đúp nút giữa</td></tr>
+              <tr><td>Tìm lệnh</td><td colspan="2"><kbd>S</kbd></td></tr>
+              <tr><td>Ẩn / hiện đối tượng đang chọn</td><td colspan="2"><kbd>V</kbd></td></tr>
+              <tr><td>Thoát lệnh / bỏ chọn</td><td colspan="2"><kbd>Esc</kbd></td></tr>
+              <tr><td>Marking Menu</td><td colspan="2">Chuột phải trên Canvas</td></tr>
+              <tr><td>Undo</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><kbd>⌘</kbd>+<kbd>Z</kbd></td></tr>
+              <tr><td>Redo</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td><kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tom-tat">Tóm tắt và kiểm tra</h2>
+        <div class="summary-grid">
+          <div><b>8 vùng giao diện</b><span>Thanh ứng dụng, Workspace, Toolbar, Browser, Canvas, ViewCube, Thanh điều hướng, Timeline.</span></div>
+          <div><b>Lệnh xếp theo tầng</b><span>Workspace → Tab → Nhóm lệnh → Lệnh. Quên chỗ thì nhấn <kbd>S</kbd> để tìm.</span></div>
+          <div><b>Điều hướng</b><span>Nút giữa = Pan, Shift + nút giữa = Orbit, lăn = Zoom, nháy đúp = Fit.</span></div>
+          <div><b>Hướng nhìn chuẩn</b><span>ViewCube cho các hướng chuẩn, Look At cho mặt bất kỳ, ⌂ để về Home.</span></div>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-q">Bạn zoom quá xa và không còn thấy mô hình đâu. Cách nhanh nhất để tìm lại là gì?</p>
+          <div class="quiz-options">
+            <button data-why="Undo không hủy thao tác đổi góc nhìn.">Nhấn Ctrl+Z</button>
+            <button data-correct data-why="Fit đưa toàn bộ mô hình về giữa khung nhìn ngay lập tức.">Nháy đúp nút giữa chuột (Fit)</button>
+            <button data-why="Làm vậy được nhưng rất chậm, và bạn không biết mô hình đang ở hướng nào.">Lăn chuột ngược lại thật lâu</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-q">Toolbar bỗng chỉ còn các lệnh như “Setup”, “2D”, “3D”, không thấy CREATE đâu. Chuyện gì đã xảy ra?</p>
+          <div class="quiz-options">
+            <button data-why="Không mất gì cả, chỉ là đang ở một chế độ khác.">Fusion bị lỗi, cần cài lại</button>
+            <button data-correct data-why="Bạn đã lỡ đổi Workspace (sang MANUFACTURE). Chọn lại DESIGN ở góc trái Toolbar là xong.">Workspace đã bị đổi sang chế độ khác</button>
+            <button data-why="Tab chỉ đổi nhóm lệnh trong cùng một workspace; CREATE luôn có trong tab SOLID của DESIGN.">Đang ở tab SURFACE</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-q">Bạn muốn tạm ẩn khối hộp để nhìn gốc tọa độ phía sau nó. Thao tác nào đúng?</p>
+          <div class="quiz-options">
+            <button data-why="Delete xóa hẳn khối hộp chứ không phải ẩn.">Chọn khối hộp rồi nhấn Delete</button>
+            <button data-correct data-why="V bật/tắt hiển thị; đối tượng vẫn còn nguyên trong thiết kế.">Chọn khối hộp rồi nhấn V (hoặc bấm biểu tượng con mắt trong Browser)</button>
+            <button data-why="Wireframe giúp nhìn xuyên qua, nhưng khối hộp vẫn được vẽ chứ không bị ẩn.">Đổi Visual Style sang Wireframe</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </article>
+
+      <nav class="pager" data-slot="pager"></nav>
+    </main>
+
+    <aside class="toc">
+      <div class="toc-title">Trong bài này</div>
+      <ul data-slot="toc"></ul>
+    </aside>
+  </div>
+
+  <script src="../js/outline.js"></script>
+  <script src="../js/lesson.js"></script>
+</body>
+</html>

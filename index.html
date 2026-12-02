@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion 360 cho người mới — Hướng dẫn tiếng Việt</title>
+  <meta name="description" content="Khóa tự học Autodesk Fusion 360 bằng tiếng Việt: từ sketch 2D, mô hình 3D, lắp ráp đến in 3D và CAM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F3</span>
+        Fusion 360 <small>cho người mới</small>
+      </a>
+      <button class="nav-toggle" data-toggle="#main-nav" aria-expanded="false" aria-label="Mở menu">☰</button>
+      <nav class="nav" id="main-nav">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#doi-tuong">Đối tượng</a>
+        <a href="#dan-bai">Dàn bài</a>
+        <a href="lessons/bai-01.html">Bắt đầu học</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Hướng dẫn miễn phí · Tiếng Việt</span>
+          <h1>Học <span class="hl">Fusion 360</span><br />từ con số 0</h1>
+          <p class="lead">
+            Lộ trình từng bước để bạn tự tay thiết kế mô hình 3D — từ bản phác thảo
+            đầu tiên đến chi tiết sẵn sàng đem đi in 3D hoặc gia công CNC.
+          </p>
+          <div class="hero-actions">
+            <a href="lessons/bai-01.html" class="btn btn-primary">Bắt đầu bài 1 →</a>
+            <a href="#dan-bai" class="btn btn-ghost">Xem dàn bài</a>
+          </div>
+          <div class="stats" id="course-stats"><!-- render bởi js/outline.js --></div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="cube">
+              <div class="face f1"></div><div class="face f2"></div>
+              <div class="face f3"></div><div class="face f4"></div>
+              <div class="face f5"></div><div class="face f6"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===== Giới thiệu ===== -->
+    <section id="gioi-thieu">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">// Giới thiệu</div>
+          <h2>Bạn sẽ học được gì?</h2>
+          <p>Mỗi phần xây dựng trên phần trước. Kết thúc khóa, bạn có thể tự thiết kế một sản phẩm hoàn chỉnh.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            </div>
+            <h3>Sketch 2D chuẩn xác</h3>
+            <p>Vẽ phác thảo, dùng ràng buộc và kích thước để bản vẽ luôn “đầy đủ ràng buộc”.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            </div>
+            <h3>Mô hình hóa 3D</h3>
+            <p>Extrude, Revolve, Sweep, Loft, Fillet… và thiết kế tham số để sửa đổi dễ dàng.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5"/></svg>
+            </div>
+            <h3>Lắp ráp & chuyển động</h3>
+            <p>Tách components, tạo joints và mô phỏng cơ cấu chuyển động.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+            <h3>Bản vẽ kỹ thuật</h3>
+            <p>Xuất bản vẽ 2D có hình chiếu, mặt cắt và kích thước để gửi xưởng.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18" /></svg>
+            </div>
+            <h3>Render đẹp mắt</h3>
+            <p>Gán vật liệu, ánh sáng và tạo ảnh render để trình bày sản phẩm.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24"><path d="M6 21h12M8 21V11h8v10M12 11V3M9 6l3-3 3 3"/></svg>
+            </div>
+            <h3>In 3D & CAM</h3>
+            <p>Xuất STL/3MF cho máy in 3D và làm quen với đường chạy dao CNC.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===== Đối tượng & yêu cầu ===== -->
+    <section id="doi-tuong">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">// Đối tượng</div>
+          <h2>Khóa học này dành cho ai?</h2>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3 style="margin-bottom:16px">Phù hợp nếu bạn là…</h3>
+            <ul class="checklist">
+              <li>Người mới, chưa từng dùng phần mềm CAD</li>
+              <li>Người chơi in 3D muốn tự thiết kế thay vì tải mẫu</li>
+              <li>Sinh viên kỹ thuật, cơ khí, thiết kế sản phẩm</li>
+              <li>Maker, kỹ sư muốn chuyển sang Fusion 360</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:16px">Bạn cần chuẩn bị</h3>
+            <ul class="checklist req">
+              <li>Máy tính Windows hoặc macOS, có kết nối Internet</li>
+              <li>Tài khoản Autodesk (bản Personal miễn phí là đủ)</li>
+              <li>Chuột có con lăn giữa — rất nên có</li>
+              <li>Khoảng 30 phút mỗi ngày</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ===== Dàn bài ===== -->
+    <section id="dan-bai">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">// Dàn bài</div>
+          <h2>Lộ trình học</h2>
+          <p>Nhấn vào từng phần để xem danh sách bài. Nên học theo thứ tự.</p>
+        </div>
+        <div class="outline" id="outline"><!-- render bởi js/outline.js --></div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Sẵn sàng thiết kế mô hình đầu tiên?</h2>
+          <p>Bắt đầu với bài cài đặt — chỉ mất khoảng 10 phút.</p>
+          <a href="lessons/bai-01.html" class="btn btn-primary">Bắt đầu học ngay →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Fusion 360 cho người mới · Ghi chú tự học</span>
+      <span>Fusion 360 là thương hiệu của Autodesk, Inc. Trang này không liên kết với Autodesk.</span>
+    </div>
+  </footer>
+
+  <script src="js/outline.js"></script>
+</body>
+</html>

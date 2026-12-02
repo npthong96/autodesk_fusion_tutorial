@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài học — Fusion 360 cho người mới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/lesson.css" />
+</head>
+<body data-lesson="01">
+
+  <header class="site-header">
+    <div class="container" style="max-width:1320px">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">F3</span>
+        Fusion 360 <small>cho người mới</small>
+      </a>
+      <button class="nav-toggle" data-toggle="#sidebar" aria-expanded="false" aria-label="Mở danh sách bài">☰ Bài học</button>
+      <nav class="nav">
+        <a href="../index.html#gioi-thieu">Giới thiệu</a>
+        <a href="../index.html#dan-bai">Dàn bài</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+    <aside class="sidebar" id="sidebar" data-slot="sidebar"></aside>
+
+    <main class="lesson-main">
+      <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / <a href="../index.html#dan-bai">Dàn bài</a></div>
+
+      <header class="lesson-header">
+        <div class="lesson-part" data-slot="part"></div>
+        <h1 data-slot="title"></h1>
+        <div class="lesson-meta" data-slot="meta"></div>
+      </header>
+
+      <article class="prose">
+
+        <h2 id="muc-tieu">Mục tiêu bài học</h2>
+        <p>Sau bài này, bạn sẽ:</p>
+        <ul>
+          <li>Hiểu Fusion 360 là gì và nó làm được những việc gì.</li>
+          <li>Biết chọn loại giấy phép phù hợp với mình.</li>
+          <li>Cài đặt xong Fusion 360, đăng nhập và mở được một thiết kế trống.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-icon">ℹ️</span>
+          <p><strong>Bài này chưa dùng công cụ nào.</strong> Ta chỉ chuẩn bị môi trường. Từ Bài 02 trở đi, mỗi công cụ mới đều được giới thiệu trong một <em>thẻ công cụ</em> ghi rõ: dùng để làm gì, tìm ở đâu, phím tắt là gì.</p>
+        </div>
+
+        <h2 id="fusion-la-gi">Fusion 360 là gì?</h2>
+        <p>
+          <strong>Fusion 360</strong> là phần mềm thiết kế 3D của Autodesk. Từ năm 2023, Autodesk đổi tên chính thức thành
+          <strong>Autodesk Fusion</strong>, nhưng cộng đồng vẫn quen gọi là “Fusion 360”. Hai tên này chỉ cùng một phần mềm.
+        </p>
+        <p>Điểm đặc biệt của Fusion là nó gộp nhiều loại phần mềm vào một chỗ:</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Viết tắt</th><th>Nghĩa</th><th>Trong Fusion dùng để</th></tr></thead>
+            <tbody>
+              <tr><td><b>CAD</b></td><td>Computer-Aided Design: thiết kế có máy tính hỗ trợ</td><td>Vẽ phác thảo, dựng mô hình 3D, lắp ráp, ra bản vẽ kỹ thuật</td></tr>
+              <tr><td><b>CAM</b></td><td>Computer-Aided Manufacturing: sản xuất có máy tính hỗ trợ</td><td>Tạo đường chạy dao cho máy CNC, chuẩn bị file in 3D</td></tr>
+              <tr><td><b>CAE</b></td><td>Computer-Aided Engineering: kỹ thuật có máy tính hỗ trợ</td><td>Mô phỏng độ bền, tối ưu hình dạng</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ngoài ra, có ba đặc điểm bạn sẽ gặp suốt khóa học:</p>
+        <ul>
+          <li><strong>Lưu trên đám mây:</strong> file thiết kế nằm trên máy chủ của Autodesk, không phải trong một thư mục trên ổ cứng. Bài 03 sẽ nói kỹ.</li>
+          <li><strong>Thiết kế tham số:</strong> mọi kích thước đều sửa lại được sau này, và mô hình tự cập nhật theo.</li>
+          <li><strong>Lưu lịch sử:</strong> Fusion ghi lại từng bước bạn làm, nên bạn có thể quay lại sửa một bước cũ.</li>
+        </ul>
+
+        <h2 id="giay-phep">Các loại giấy phép</h2>
+        <p>Fusion có nhiều loại giấy phép. Với người tự học, hai loại đáng quan tâm là <strong>Personal</strong> và <strong>Education</strong>, cả hai đều miễn phí.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th></th><th>Personal</th><th>Education</th><th>Commercial</th></tr></thead>
+            <tbody>
+              <tr><td>Giá</td><td class="yes">Miễn phí</td><td class="yes">Miễn phí</td><td class="no">Trả phí (có dùng thử)</td></tr>
+              <tr><td>Dành cho</td><td>Cá nhân, dự án sở thích, phi thương mại</td><td>Học sinh, sinh viên, giáo viên đã xác minh</td><td>Doanh nghiệp, làm dịch vụ</td></tr>
+              <tr><td>Kiếm tiền từ sản phẩm</td><td class="partial">Chỉ khi doanh thu rất nhỏ (dưới khoảng 1.000 USD/năm)</td><td class="no">Không</td><td class="yes">Có</td></tr>
+              <tr><td>Số file được sửa cùng lúc</td><td class="partial">Giới hạn (khoảng 10 file “đang hoạt động”)</td><td class="yes">Không giới hạn</td><td class="yes">Không giới hạn</td></tr>
+              <tr><td>Tính năng</td><td class="partial">Đủ cho thiết kế, lắp ráp, bản vẽ, in 3D; một số tính năng nâng cao bị giới hạn</td><td class="yes">Gần như đầy đủ</td><td class="yes">Đầy đủ</td></tr>
+              <tr><td>Gia hạn</td><td>Hằng năm</td><td>Hằng năm (xác minh lại)</td><td>Theo gói</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <p><strong>Toàn bộ khóa học này làm được với bản Personal miễn phí.</strong> Riêng Bài 17 (CAM) có vài tùy chọn bị giới hạn ở bản Personal; bài đó sẽ ghi chú rõ.</p>
+        </div>
+        <div class="callout warn">
+          <span class="callout-icon">⚠️</span>
+          <p><strong>Điều khoản có thể thay đổi.</strong> Các con số trên đúng tại thời điểm biên soạn. Trước khi cài, hãy đọc điều kiện mới nhất trên trang chính thức của Autodesk.</p>
+        </div>
+
+        <!-- BÀI TẬP 1 -->
+        <section class="exercise" id="bai-tap-1">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 1</span>
+            <span class="exercise-title">Chọn giấy phép phù hợp</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Áp dụng bảng so sánh ở trên vào tình huống thực tế.</span>
+              <b>Cách làm</b><span>Đọc từng tình huống, chọn giấy phép phù hợp nhất. Bạn sẽ thấy giải thích ngay sau khi chọn.</span>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Tình huống 1: An mới mua máy in 3D, muốn tự thiết kế giá treo tai nghe cho bàn làm việc của mình.</p>
+              <div class="quiz-options">
+                <button data-correct data-why="Dùng cá nhân, không kiếm tiền thì bản Personal miễn phí là đủ.">Personal</button>
+                <button data-why="Education chỉ dành cho người đang đi học hoặc giảng dạy và phải xác minh. An không thuộc nhóm này.">Education</button>
+                <button data-why="Không cần trả tiền cho một dự án cá nhân không kiếm tiền.">Commercial</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Tình huống 2: Bình là sinh viên năm 2 ngành cơ khí, cần làm đồ án môn học và có email trường.</p>
+              <div class="quiz-options">
+                <button data-why="Dùng được, nhưng sẽ bị giới hạn số file. Bình đủ điều kiện dùng bản tốt hơn mà vẫn miễn phí.">Personal</button>
+                <button data-correct data-why="Sinh viên đã xác minh được dùng bản Education miễn phí, gần như đầy đủ tính năng.">Education</button>
+                <button data-why="Không cần trả tiền khi đủ điều kiện dùng bản Education.">Commercial</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz">
+              <p class="quiz-q">Tình huống 3: Chi mở xưởng nhận thiết kế và in 3D theo đơn đặt hàng, mỗi tháng có vài chục đơn.</p>
+              <div class="quiz-options">
+                <button data-why="Bản Personal không dùng cho hoạt động kinh doanh có doanh thu như thế này.">Personal</button>
+                <button data-why="Education cấm mọi mục đích thương mại.">Education</button>
+                <button data-correct data-why="Làm dịch vụ có doanh thu thì cần giấy phép Commercial.">Commercial</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <h2 id="yeu-cau">Yêu cầu hệ thống</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Thành phần</th><th>Yêu cầu (tóm tắt)</th></tr></thead>
+            <tbody>
+              <tr><td>Hệ điều hành</td><td>Windows 10/11 (64-bit) hoặc macOS (các phiên bản gần đây)</td></tr>
+              <tr><td>CPU</td><td>64-bit, càng nhanh càng tốt (khuyến nghị từ 4 nhân)</td></tr>
+              <tr><td>RAM</td><td>Tối thiểu khoảng 4 GB; <b>khuyến nghị 8 GB trở lên</b></td></tr>
+              <tr><td>Card đồ họa</td><td>Hỗ trợ DirectX 11 (Windows); card rời giúp xoay mô hình mượt hơn</td></tr>
+              <tr><td>Ổ cứng</td><td>Vài GB trống cho chương trình và bộ nhớ đệm</td></tr>
+              <tr><td>Internet</td><td><b>Bắt buộc</b> để đăng nhập, cập nhật và lưu file</td></tr>
+              <tr><td>Chuột</td><td>Chuột 3 nút (có nút giữa/con lăn) gần như bắt buộc để điều hướng thoải mái</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <span class="callout-icon">🐧</span>
+          <p><strong>Dùng Linux?</strong> Fusion không có bản chính thức cho Linux. Cách ổn định nhất là chạy Windows trên máy ảo có tăng tốc đồ họa, hoặc dùng một máy Windows/macOS khác. Các cách chạy bằng Wine do cộng đồng làm có tồn tại, nhưng hay lỗi sau mỗi lần cập nhật.</p>
+        </div>
+
+        <h2 id="cai-dat">Quy trình cài đặt</h2>
+        <p>Toàn bộ quy trình gồm 5 bước:</p>
+        <div class="flow">
+          <div class="flow-step"><span class="k">01</span><b>Tài khoản</b><span>Tạo tài khoản Autodesk</span></div>
+          <div class="flow-step"><span class="k">02</span><b>Đăng ký</b><span>Chọn gói Personal / Education</span></div>
+          <div class="flow-step"><span class="k">03</span><b>Tải về</b><span>Bộ cài nhỏ, khoảng vài chục MB</span></div>
+          <div class="flow-step"><span class="k">04</span><b>Cài đặt</b><span>Bộ cài tự tải phần còn lại</span></div>
+          <div class="flow-step"><span class="k">05</span><b>Đăng nhập</b><span>Mở thiết kế trống đầu tiên</span></div>
+        </div>
+        <p>
+          Bộ cài của Fusion là loại <strong>trực tuyến</strong>: file bạn tải về rất nhỏ, khi chạy nó mới tải phần mềm thật về máy
+          (khoảng 1–2 GB). Vì vậy hãy giữ kết nối mạng ổn định trong lúc cài.
+          Trên Windows, Fusion cài vào thư mục người dùng nên thường <strong>không cần quyền quản trị (admin)</strong>.
+        </p>
+        <p>
+          Sau khi cài xong, Fusion <strong>tự cập nhật</strong> mỗi khi khởi động. Bạn không cần tải lại bộ cài khi có phiên bản mới.
+        </p>
+
+        <h3>Khi cài xong, bạn sẽ thấy gì?</h3>
+        <p>Lần mở đầu tiên, Fusion có thể hỏi vài câu như lĩnh vực bạn làm hay đơn vị đo ưa dùng. Bạn chọn tùy ý, sau này đổi lại được. Có thể Fusion cũng yêu cầu <strong>tạo hoặc chọn một Team</strong> (nhóm làm việc). Nếu dùng một mình, bạn chỉ cần tạo một Team đặt theo tên mình.</p>
+        <p>Cuối cùng, bạn sẽ thấy một cửa sổ có tab <strong>Untitled</strong> và nền lưới ở giữa, đại ý như sau:</p>
+
+        <div class="mock">
+          <div class="mock-scroll">
+            <div class="fx">
+              <div class="fx-appbar">
+                <span class="fx-ico">⊞</span><span class="fx-ico">File ▾</span><span class="fx-ico">💾</span><span class="fx-ico">↶</span><span class="fx-ico">↷</span>
+                <div class="fx-tab"><b>Untitled</b> ×</div><span class="fx-ico">＋</span>
+                <span class="fx-spacer"></span><span class="fx-ico">?</span><span class="fx-avatar">AB</span>
+              </div>
+              <div class="fx-toolbar">
+                <div class="fx-ws">DESIGN ▾</div>
+                <div class="fx-tb-main">
+                  <div class="fx-tabs"><span class="on">SOLID</span><span>SURFACE</span><span>MESH</span><span>SHEET METAL</span><span>PLASTIC</span><span>UTILITIES</span><span>MANAGE</span></div>
+                  <div class="fx-groups">
+                    <div class="fx-group"><i>▣</i><span>CREATE ▾</span></div>
+                    <div class="fx-group"><i>◩</i><span>MODIFY ▾</span></div>
+                    <div class="fx-group"><i>⚙</i><span>ASSEMBLE ▾</span></div>
+                    <div class="fx-group"><i>◇</i><span>CONSTRUCT ▾</span></div>
+                    <div class="fx-group"><i>⌖</i><span>INSPECT ▾</span></div>
+                    <div class="fx-group"><i>⤓</i><span>INSERT ▾</span></div>
+                    <div class="fx-group"><i>⬚</i><span>SELECT ▾</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="fx-body" style="height:220px">
+                <div class="fx-browser">
+                  <div class="fx-panel-title"><span>BROWSER</span><span>«</span></div>
+                  <ul class="fx-tree">
+                    <li><span class="tw">▾</span>◻ (Unsaved)</li>
+                    <li class="lvl1"><span class="tw">▸</span>⚙ Document Settings</li>
+                    <li class="lvl1"><span class="tw">▸</span>📷 Named Views</li>
+                    <li class="lvl1"><span class="tw">▸</span>✛ Origin</li>
+                  </ul>
+                </div>
+                <div class="fx-canvas">
+                  <div class="fx-grid"></div>
+                  <div class="fx-viewcube"><span class="home">⌂</span><div class="vc"><b class="f">FRONT</b><b class="r">RIGHT</b><b class="t">TOP</b></div></div>
+                  <div class="fx-navbar"><span class="fx-ico">⟲</span><span class="fx-ico">✋</span><span class="fx-ico">🔍</span><span class="fx-ico">⤢</span><span class="sep"></span><span class="fx-ico">▦</span><span class="fx-ico">#</span></div>
+                </div>
+              </div>
+              <div class="fx-timeline"><span class="fx-ico">⏮</span><span class="fx-ico">◀</span><span class="fx-ico">▶</span><span class="fx-ico">⏭</span><span class="marker"></span></div>
+            </div>
+          </div>
+          <p class="mock-caption">Cửa sổ Fusion sau khi đăng nhập thành công. Bài 02 sẽ giải thích từng vùng.</p>
+        </div>
+
+        <!-- BÀI TẬP 2 -->
+        <section class="exercise" id="bai-tap-2">
+          <div class="exercise-head">
+            <span class="exercise-label">Bài tập 2</span>
+            <span class="exercise-title">Cài đặt Fusion 360 trên máy của bạn</span>
+          </div>
+          <div class="exercise-body">
+            <div class="exercise-goal">
+              <b>Mục tiêu</b><span>Mở được Fusion và thấy cửa sổ giống hình mô phỏng ở trên.</span>
+              <b>Thời gian</b><span>Khoảng 15–30 phút, tùy tốc độ mạng.</span>
+              <b>Cách làm</b><span>Làm lần lượt và đánh dấu từng bước. Trình duyệt sẽ nhớ tiến độ của bạn.</span>
+            </div>
+
+            <ul class="task-list" data-key="bai01-cai-dat">
+              <li><label><input type="checkbox" /><span>
+                <b>Mở trang Fusion cho cá nhân.</b> Tìm trên Google cụm “Autodesk Fusion personal use” và mở trang thuộc tên miền <code>autodesk.com</code>.
+                <span class="sub">Nếu bạn là học sinh/sinh viên, tìm “Autodesk Education Fusion” thay vào đó.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Tạo tài khoản Autodesk</b> (hoặc đăng nhập nếu đã có). Dùng email bạn thường xuyên kiểm tra, vì Autodesk sẽ gửi mã xác nhận vào đó.
+                <span class="expect">Bạn nhận được email xác nhận và đăng nhập được vào trang Autodesk.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Đăng ký gói miễn phí.</b> Điền thông tin được hỏi và xác nhận bạn dùng cho mục đích cá nhân (hoặc học tập).
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Tải bộ cài</b> về máy. File nhỏ, thường chỉ vài chục MB.
+                <span class="sub">Windows: một file <code>.exe</code>. macOS: một file <code>.dmg</code>.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Chạy bộ cài</b> và chờ nó tải phần còn lại về. Đừng tắt máy hay ngắt mạng giữa chừng.
+                <span class="expect">Fusion tự mở sau khi cài xong.</span>
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Đăng nhập</b> bằng tài khoản vừa tạo. Nếu được hỏi, tạo một <b>Team</b> đặt theo tên bạn.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>Kiểm tra giấy phép.</b> Bấm vào biểu tượng tên/ảnh đại diện ở góc trên bên phải cửa sổ Fusion và xem thông tin giấy phép.
+                Nếu thấy chữ “Trial” (dùng thử) mà bạn muốn dùng bản Personal, hãy tìm mục quản lý giấy phép trong menu này để đổi sang <b>Personal use</b>.
+              </span></label></li>
+              <li><label><input type="checkbox" /><span>
+                <b>So sánh với hình mô phỏng.</b> Bạn có thấy tab <b>Untitled</b>, nền lưới ở giữa, khối lập phương nhỏ ở góc trên bên phải và cột <b>BROWSER</b> bên trái không?
+                <span class="expect">Cửa sổ của bạn trông tương tự hình mô phỏng. Bạn đã sẵn sàng cho Bài 02.</span>
+              </span></label></li>
+            </ul>
+            <div class="progress" data-for="bai01-cai-dat"><i></i></div>
+            <p class="progress-label" data-for="bai01-cai-dat"></p>
+          </div>
+        </section>
+
+        <h2 id="su-co">Xử lý sự cố thường gặp</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th><th>Cách xử lý</th></tr></thead>
+            <tbody>
+              <tr><td>Bộ cài đứng yên ở một phần trăm rất lâu</td><td>Mạng chậm hoặc bị tường lửa chặn</td><td>Đổi mạng khác, tạm tắt VPN, chạy lại bộ cài</td></tr>
+              <tr><td>Không đăng nhập được</td><td>Chưa xác nhận email, hoặc đồng hồ máy bị sai giờ</td><td>Kiểm tra hộp thư (cả mục Spam), chỉnh lại ngày giờ hệ thống</td></tr>
+              <tr><td>Fusion báo đang dùng bản thử (Trial)</td><td>Tài khoản chưa gắn với gói Personal/Education</td><td>Đổi loại giấy phép trong menu tài khoản như ở bước 7</td></tr>
+              <tr><td>Xoay mô hình bị giật</td><td>Card đồ họa yếu hoặc driver cũ</td><td>Cập nhật driver đồ họa; đóng bớt chương trình khác</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tom-tat">Tóm tắt</h2>
+        <div class="summary-grid">
+          <div><b>Fusion 360 = Autodesk Fusion</b><span>Gộp CAD, CAM, CAE; lưu trên đám mây; thiết kế tham số và có lịch sử.</span></div>
+          <div><b>Giấy phép</b><span>Personal (miễn phí, phi thương mại) đủ cho cả khóa học. Sinh viên nên dùng Education.</span></div>
+          <div><b>Cài đặt</b><span>Bộ cài trực tuyến, tự cập nhật, cần Internet để đăng nhập.</span></div>
+          <div><b>Chuẩn bị</b><span>Nên có chuột 3 nút. Bài sau sẽ dùng nút giữa rất nhiều.</span></div>
+        </div>
+
+        <h3>Kiểm tra nhanh</h3>
+        <div class="quiz">
+          <p class="quiz-q">Vì sao Fusion cần kết nối Internet?</p>
+          <div class="quiz-options">
+            <button data-why="Fusion không bắt buộc bạn mua tính năng thêm.">Để tải thêm tính năng trả phí</button>
+            <button data-correct data-why="Fusion lưu file trên đám mây và cần xác thực giấy phép qua tài khoản Autodesk.">Để đăng nhập, xác thực giấy phép và lưu file lên đám mây</button>
+            <button data-why="Phần dựng hình vẫn chạy trên máy của bạn, không chạy trên trình duyệt.">Vì Fusion chạy hoàn toàn trên trình duyệt web</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </article>
+
+      <nav class="pager" data-slot="pager"></nav>
+    </main>
+
+    <aside class="toc">
+      <div class="toc-title">Trong bài này</div>
+      <ul data-slot="toc"></ul>
+    </aside>
+  </div>
+
+  <script src="../js/outline.js"></script>
+  <script src="../js/lesson.js"></script>
+</body>
+</html>
